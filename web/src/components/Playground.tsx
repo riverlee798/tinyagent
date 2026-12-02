@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Play, Loader2, Sparkles } from 'lucide-react'
+import { Play, Loader2, Sparkles, Link2 } from 'lucide-react'
 import { TraceRail } from './TraceRail'
 import { PRESETS, runPlayground, type TraceItem, type RunMode, type PresetId } from '../lib/runPlayground'
 import { useLocale } from '../context/LocaleContext'
@@ -10,10 +10,35 @@ function presetLabel(id: PresetId, t: ReturnType<typeof useLocale>['t']): string
   return t.presets[id]
 }
 
+function readDeepLink(): { prompt: string; preset: PresetId | null; autorun: boolean } {
+  const params = new URLSearchParams(window.location.search)
+  const presetParam = params.get('preset') as PresetId | null
+  const preset = PRESETS.find((p) => p.id === presetParam) ?? null
+  const promptParam = params.get('prompt')
+  const prompt = promptParam?.trim() || preset?.prompt || PRESETS[0].prompt
+  const autorun = params.get('autorun') === '1' || params.get('run') === '1'
+  return { prompt, preset: preset?.id ?? null, autorun }
+}
+
+function buildShareUrl(prompt: string, preset: PresetId | null): string {
+  const url = new URL(window.location.href)
+  url.hash = 'playground'
+  url.searchParams.set('autorun', '1')
+  if (preset && PRESETS.some((p) => p.id === preset && p.prompt === prompt)) {
+    url.searchParams.set('preset', preset)
+    url.searchParams.delete('prompt')
+  } else {
+    url.searchParams.set('prompt', prompt)
+    url.searchParams.delete('preset')
+  }
+  return url.toString()
+}
+
 export function Playground() {
   const { t } = useLocale()
-  const [prompt, setPrompt] = useState(PRESETS[0].prompt)
-  const [activePreset, setActivePreset] = useState<PresetId>(PRESETS[0].id)
+  const deep = useRef(readDeepLink()).current
+  const [prompt, setPrompt] = useState(deep.prompt)
+  const [activePreset, setActivePreset] = useState<PresetId>(deep.preset ?? PRESETS[0].id)
   const [mode, setMode] = useState<RunMode>('demo')
   const [apiKey, setApiKey] = useState('')
   const [baseUrl, setBaseUrl] = useState('https://api.openai.com/v1')
@@ -22,8 +47,10 @@ export function Playground() {
   const [trace, setTrace] = useState<TraceItem[]>([])
   const [answer, setAnswer] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [shareState, setShareState] = useState<'idle' | 'copied'>('idle')
+  const didAutorun = useRef(false)
 
-  async function onRun() {
+  const onRun = useCallback(async () => {
     if (!prompt.trim() || running) return
     setRunning(true)
     setTrace([])
@@ -41,6 +68,26 @@ export function Playground() {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
       setRunning(false)
+    }
+  }, [prompt, running, mode, apiKey, baseUrl, model])
+
+  useEffect(() => {
+    if (!deep.autorun || didAutorun.current) return
+    didAutorun.current = true
+    const tmr = window.setTimeout(() => {
+      void onRun()
+    }, 450)
+    return () => window.clearTimeout(tmr)
+  }, [deep.autorun, onRun])
+
+  async function onShare() {
+    const link = buildShareUrl(prompt.trim(), activePreset)
+    try {
+      await navigator.clipboard.writeText(link)
+      setShareState('copied')
+      window.setTimeout(() => setShareState('idle'), 1600)
+    } catch {
+      window.prompt('Share link', link)
     }
   }
 
@@ -121,7 +168,11 @@ export function Playground() {
             <span className="mono">{t.playground.prompt}</span>
             <textarea
               value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
+              onChange={(e) => {
+                setPrompt(e.target.value)
+                const match = PRESETS.find((p) => p.prompt === e.target.value)
+                if (match) setActivePreset(match.id)
+              }}
               rows={4}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void onRun()
@@ -129,10 +180,16 @@ export function Playground() {
             />
           </label>
 
-          <button type="button" className="run-btn" onClick={() => void onRun()} disabled={running}>
-            {running ? <Loader2 className="spin" size={18} /> : <Play size={18} />}
-            {running ? t.playground.running : t.playground.run}
-          </button>
+          <div className="run-row">
+            <button type="button" className="run-btn" onClick={() => void onRun()} disabled={running}>
+              {running ? <Loader2 className="spin" size={18} /> : <Play size={18} />}
+              {running ? t.playground.running : t.playground.run}
+            </button>
+            <button type="button" className="share-btn" onClick={() => void onShare()} disabled={!prompt.trim()}>
+              <Link2 size={16} />
+              {shareState === 'copied' ? t.playground.shared : t.playground.share}
+            </button>
+          </div>
 
           {answer && (
             <motion.div

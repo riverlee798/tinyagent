@@ -54,7 +54,8 @@
 
 .mode-toggle button,
 .presets button,
-.run-btn {
+.run-btn,
+.share-btn {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.8);
   color: var(--ink);
@@ -127,16 +128,42 @@
   font-size: 0.85rem;
 }
 
-.run-btn {
+.run-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.run-btn,
+.share-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 0.85rem 1rem;
   font-weight: 700;
+}
+
+.run-btn {
   background: var(--ink);
   color: #fff;
   border-color: var(--ink);
+}
+
+.share-btn {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.share-btn:hover:not(:disabled) {
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+.share-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .run-btn:hover:not(:disabled) {

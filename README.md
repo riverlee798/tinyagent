@@ -182,6 +182,13 @@ Details: [recipes/README.md](recipes/README.md).
 
 **Hosted:** [https://riverlee798.github.io/tinyagent/](https://riverlee798.github.io/tinyagent/) — no install.
 
+Shareable deep links auto-run the demo loop:
+
+```text
+https://riverlee798.github.io/tinyagent/?preset=add&autorun=1#playground
+https://riverlee798.github.io/tinyagent/?preset=agent&autorun=1#playground
+```
+
 Watch the ReAct trace as events stream in locally:
 
 ```bash
