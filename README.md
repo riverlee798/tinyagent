@@ -88,6 +88,7 @@ node scratch.mjs
 
 ```bash
 node one-file/agent.mjs "What is 3 + 4?"
+node cli/bin.mjs "请计算 6 乘 7"
 ```
 
 Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for the full ~120-line source.
