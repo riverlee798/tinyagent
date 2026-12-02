@@ -43,6 +43,8 @@ const en = {
       'Your API key stays in this browser and is sent only to the Base URL you enter.',
     share: 'Copy share link',
     shared: 'Link copied',
+    exportTrace: 'Copy trace.md',
+    exportedTrace: 'Trace copied',
   },
   presets: {
     add: 'Add numbers',
@@ -129,6 +131,8 @@ const zh: Messages = {
     liveSecurityNote: 'API Key 仅保留在浏览器中，且只会发往您填写的 Base URL。',
     share: '复制分享链接',
     shared: '已复制',
+    exportTrace: '复制 trace.md',
+    exportedTrace: 'Trace 已复制',
   },
   presets: {
     add: '加法',

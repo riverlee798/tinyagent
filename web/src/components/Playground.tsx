@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Play, Loader2, Sparkles, Link2 } from 'lucide-react'
+import { Play, Loader2, Sparkles, Link2, FileText } from 'lucide-react'
 import { TraceRail } from './TraceRail'
-import { PRESETS, runPlayground, type TraceItem, type RunMode, type PresetId } from '../lib/runPlayground'
+import {
+  PRESETS,
+  runPlayground,
+  formatTraceMarkdown,
+  type TraceItem,
+  type RunMode,
+  type PresetId,
+} from '../lib/runPlayground'
 import { useLocale } from '../context/LocaleContext'
 import './Playground.css'
 
@@ -48,6 +55,7 @@ export function Playground() {
   const [answer, setAnswer] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [shareState, setShareState] = useState<'idle' | 'copied'>('idle')
+  const [traceCopyState, setTraceCopyState] = useState<'idle' | 'copied'>('idle')
   const didAutorun = useRef(false)
 
   const onRun = useCallback(async () => {
@@ -88,6 +96,17 @@ export function Playground() {
       window.setTimeout(() => setShareState('idle'), 1600)
     } catch {
       window.prompt('Share link', link)
+    }
+  }
+
+  async function onExportTrace() {
+    const md = formatTraceMarkdown(prompt.trim(), trace, answer)
+    try {
+      await navigator.clipboard.writeText(md)
+      setTraceCopyState('copied')
+      window.setTimeout(() => setTraceCopyState('idle'), 1600)
+    } catch {
+      window.prompt('trace.md', md)
     }
   }
 
@@ -190,6 +209,15 @@ export function Playground() {
               {shareState === 'copied' ? t.playground.shared : t.playground.share}
             </button>
           </div>
+          <button
+            type="button"
+            className="share-btn share-btn--wide"
+            onClick={() => void onExportTrace()}
+            disabled={trace.length === 0 && !answer}
+          >
+            <FileText size={16} />
+            {traceCopyState === 'copied' ? t.playground.exportedTrace : t.playground.exportTrace}
+          </button>
 
           {answer && (
             <motion.div

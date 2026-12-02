@@ -101,6 +101,43 @@ export async function runPlayground(opts: {
   return answer
 }
 
+/** Turn a live trace into Markdown people can paste into issues / X / Discord. */
+export function formatTraceMarkdown(prompt: string, items: TraceItem[], answer: string | null): string {
+  const lines = [
+    '## tinyagent trace',
+    '',
+    `**Prompt:** ${prompt}`,
+    '',
+  ]
+  for (const item of items) {
+    switch (item.type) {
+      case 'step':
+        lines.push(`- \`step\` ${item.n}/${item.max}`)
+        break
+      case 'thought':
+        lines.push(`- \`thought\` ${item.text}`)
+        break
+      case 'tool_call':
+        lines.push(`- \`tool_call\` \`${item.name}(${JSON.stringify(item.args)})\``)
+        break
+      case 'tool_result':
+        lines.push(`- \`tool_result\` ${item.name} → ${item.result.output}`)
+        break
+      case 'answer':
+        lines.push(`- \`final_answer\` ${item.text}`)
+        break
+      case 'error':
+        lines.push(`- \`error\` ${item.message}`)
+        break
+    }
+  }
+  if (answer && !items.some((i) => i.type === 'answer')) {
+    lines.push(`- \`final_answer\` ${answer}`)
+  }
+  lines.push('', '— via [tinyagent](https://github.com/riverlee798/tinyagent)')
+  return lines.join('\n')
+}
+
 export type PresetId = 'add' | 'time' | 'agent' | 'multiply'
 
 export const PRESETS: ReadonlyArray<{ id: PresetId; prompt: string }> = [
