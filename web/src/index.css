@@ -1,0 +1,84 @@
+:root {
+  --ink: #0b1220;
+  --ink-soft: #243044;
+  --muted: #5c6b82;
+  --paper: #eef3f8;
+  --paper-2: #e2ebf4;
+  --line: rgba(11, 18, 32, 0.1);
+  --teal: #00c2a8;
+  --teal-deep: #009e89;
+  --ember: #ff5c35;
+  --ember-soft: #ffd5c8;
+  --thought: #3b82f6;
+  --ok: #149e6a;
+  --shadow: 0 24px 60px rgba(11, 18, 32, 0.12);
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(0, 194, 168, 0.18), transparent 55%),
+    radial-gradient(900px 500px at -10% 20%, rgba(255, 92, 53, 0.12), transparent 50%),
+    linear-gradient(180deg, #f5f8fc 0%, var(--paper) 45%, #e8f0f7 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  z-index: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(0, 194, 168, 0.28);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}

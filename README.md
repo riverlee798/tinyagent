@@ -1,0 +1,218 @@
+[中文版 README](./README.zh.md)
+
+# tinyagent
+
+**Agents you can read in one sitting.**
+
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/core-TypeScript-3178c6.svg)](core/)
+[![Python](https://img.shields.io/badge/twin-Python-3776ab.svg)](python/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+> **~400 lines of TypeScript.** One ReAct loop. No framework cosplay.
+
+Most agent stacks ship a *forest* of abstractions and hide the loop that actually matters. **tinyagent is the loop** — thought → tool → observation → answer — in code you can grep, diff, and teach from.
+
+<p align="center">
+  <img src="docs/banner.svg" alt="tinyagent live trace — thought → tool_call → tool_result → final_answer" width="920" />
+</p>
+
+<p align="center"><em>Zero API key. Open the <a href="#live-playground">web playground</a> and watch the loop.</em></p>
+
+---
+
+## Why this exists
+
+| What frameworks optimize for | What tinyagent optimizes for |
+|------------------------------|------------------------------|
+| Plugins, chains, retrievers | **One readable control loop** |
+| “Batteries included” magic | **Explicit tags + JSON tool calls** |
+| Opaque runtime | **`DemoProvider` — ship demos with zero API keys** |
+
+You learn agents by **seeing the loop**, not importing thirty packages.
+
+---
+
+## The loop (30 seconds)
+
+```text
+┌──────────┐    ┌─────────┐    ┌──────────┐    ┌─────────────┐
+│  User    │───►│ Memory  │───►│ LLM      │───►│ Parse tags  │
+│  prompt  │    │ history │    │ complete │    │ thought/    │
+└──────────┘    └─────────┘    └──────────┘    │ tool/answer │
+                                                 └──────┬──────┘
+                                                        │
+                    ┌───────────────────────────────────┘
+                    ▼
+              ┌─────────────┐         ┌──────────────┐
+              │ tool_call?  │──yes──►│ ToolRegistry │
+              └──────┬──────┘         │  execute     │
+                     │no              └──────┬───────┘
+                     ▼                        │
+              ┌─────────────┐                 │
+              │final_answer │◄────────────────┘
+              │  → user     │   (observation back into memory)
+              └─────────────┘
+```
+
+Same protocol everywhere: `lessons/`, `core/`, `recipes/`, `web/`, and `python/`.
+
+---
+
+## Quick start (<30s, no API key)
+
+```bash
+git clone https://github.com/riverlee798/tinyagent.git
+cd tinyagent
+npm install
+npm run build:core
+npm run demo
+```
+
+You should see thoughts, a `calculator` tool call, and a final answer in the terminal.
+
+**Even faster (lessons only, no build):**
+
+```bash
+cd lessons/01-what-is-an-agent
+node scratch.mjs
+```
+
+---
+
+## Features
+
+| | |
+|---|---|
+| **Readable core** | `core/src` ~400 lines: `TinyAgent`, tools, memory, patterns |
+| **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
+| **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
+| **10 bilingual lessons** | EN + 中文 READMEs, `scratch.mjs` each — [index](lessons/INDEX.md) |
+| **5 recipes** | Research, code review, data analyst, support, tutor — [recipes/](recipes/) |
+| **Live playground** | Vite + React trace rail — `npm run dev:web` |
+| **Python twin** | Stdlib-only mirror — [python/](python/) |
+| **MIT** | Fork it, teach it, ship it |
+
+---
+
+## Code you’ll actually read
+
+```js
+import { TinyAgent, DemoProvider } from "./core/dist/index.js";
+
+const agent = new TinyAgent(new DemoProvider());
+
+agent.on((event) => {
+  if (event.type === "thought") console.log("💭", event.text);
+  if (event.type === "tool_call") console.log("🔧", event.name, event.args);
+  if (event.type === "answer") console.log("✅", event.text);
+});
+
+const answer = await agent.run("What is 12 plus 8?");
+```
+
+Build core first: `npm run build:core`. Full example: [examples/basic.mjs](examples/basic.mjs).
+
+**Go live:** swap `DemoProvider` for `OpenAICompatibleProvider` and set `OPENAI_API_KEY` (optional `OPENAI_BASE_URL`, `OPENAI_MODEL`).
+
+---
+
+## Lesson path (recommended)
+
+Start at [lessons/INDEX.md](lessons/INDEX.md). Each lesson is runnable with `node scratch.mjs` — mocks only, no network.
+
+| # | Topic | Folder |
+|---|--------|--------|
+| 01 | What is an agent? | [lessons/01-what-is-an-agent](lessons/01-what-is-an-agent/) |
+| 02 | Tool calling | [lessons/02-tool-calling](lessons/02-tool-calling/) |
+| 03 | ReAct loop | [lessons/03-react-loop](lessons/03-react-loop/) |
+| 04 | Memory | [lessons/04-memory](lessons/04-memory/) |
+| 05 | Reflection | [lessons/05-reflection](lessons/05-reflection/) |
+| 06 | Multi-agent | [lessons/06-multi-agent](lessons/06-multi-agent/) |
+| 07 | Coding agent | [lessons/07-coding-agent](lessons/07-coding-agent/) |
+| 08 | Browser agent | [lessons/08-browser-agent](lessons/08-browser-agent/) |
+| 09 | Computer use | [lessons/09-computer-use](lessons/09-computer-use/) |
+| 10 | Eval & guardrails | [lessons/10-eval-and-guardrails](lessons/10-eval-and-guardrails/) |
+
+When a lesson clicks, open the matching module in `core/src/` — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+---
+
+## Recipes
+
+Domain-shaped agents on top of the same loop (scripted LLM, no keys):
+
+```bash
+npm run build:core
+node recipes/research-assistant.mjs
+```
+
+| Recipe | Command |
+|--------|---------|
+| Research assistant | `node recipes/research-assistant.mjs` |
+| Code reviewer | `node recipes/code-reviewer.mjs` |
+| Data analyst | `node recipes/data-analyst.mjs` |
+| Customer support | `node recipes/customer-support.mjs` |
+| Personal tutor | `node recipes/personal-tutor.mjs` |
+
+Details: [recipes/README.md](recipes/README.md).
+
+---
+
+## Live playground
+
+Watch the ReAct trace as events stream in:
+
+```bash
+npm install
+npm run build:core
+npm run dev:web
+```
+
+Open the local URL Vite prints. The UI uses the same `AgentEvent` stream as the CLI demo.
+
+---
+
+## tinyagent vs “just use a framework”
+
+| | LangChain / heavy frameworks | **tinyagent** |
+|---|------------------------------|---------------|
+| Lines to find the loop | Thousands + indirection | **~400 in `core/src`** |
+| Offline / classroom demo | Often needs keys or mocks you write | **`DemoProvider` built in** |
+| Protocol | Vendor-specific message shapes | **`<thought>` / `<tool_call>` / `<final_answer>`** |
+| Best for | Production integrations at scale | **Learning, teaching, forking your own agent** |
+
+Use a framework when you need the ecosystem. Use tinyagent when you need to **see the machine**.
+
+---
+
+## Repo map
+
+```text
+core/          TypeScript ReAct loop + providers + patterns
+lessons/       01–10 bilingual curriculum + scratch.mjs
+recipes/       5 demo agents
+web/           React playground + trace visualization
+python/        Python twin (stdlib)
+examples/      basic.mjs — shortest happy path
+docs/          architecture notes, demo GIF slot
+```
+
+---
+
+## Contributing
+
+PRs welcome — lessons, core fixes, translations, playground polish. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+- Lesson scratches stay **under ~80 lines**, no `core` import, **no API keys**
+- Keep EN + `README.zh.md` in sync when you touch lessons
+
+---
+
+## Star this repo?
+
+If tinyagent saved you an afternoon of spelunking abstractions, **[star riverlee798/tinyagent](https://github.com/riverlee798/tinyagent)** — it helps other learners find the loop.
+
+---
+
+**License:** [MIT](LICENSE) · **Author:** [@riverlee798](https://github.com/riverlee798)

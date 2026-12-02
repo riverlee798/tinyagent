@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="920" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F8FC"/>
+      <stop offset="1" stop-color="#E8F0F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="420" fill="url(#bg)"/>
+  <g opacity="0.35" stroke="#0B1220" stroke-opacity="0.08">
+    <path d="M0 40.5H920M0 80.5H920M0 120.5H920M0 160.5H920M0 200.5H920M0 240.5H920M0 280.5H920M0 320.5H920M0 360.5H920M0 400.5H920"/>
+    <path d="M40.5 0V420M80.5 0V420M120.5 0V420M160.5 0V420M200.5 0V420M240.5 0V420M280.5 0V420M320.5 0V420M360.5 0V420M400.5 0V420M440.5 0V420M480.5 0V420M520.5 0V420M560.5 0V420M600.5 0V420M640.5 0V420M680.5 0V420M720.5 0V420M760.5 0V420M800.5 0V420M840.5 0V420M880.5 0V420"/>
+  </g>
+  <text x="56" y="78" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" fill="#0B1220">tinyagent</text>
+  <text x="58" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#5C6B82">Agents you can read in one sitting</text>
+  <rect x="480" y="48" width="390" height="324" fill="#FFFFFF" fill-opacity="0.86" stroke="#0B1220" stroke-opacity="0.12"/>
+  <text x="504" y="78" font-family="Consolas, monospace" font-size="12" fill="#5C6B82" letter-spacing="1">AGENT.RUN  ·  LIVE TRACE</text>
+  <rect x="480" y="96" width="6" height="64" fill="#3B82F6"/>
+  <text x="504" y="118" font-family="Consolas, monospace" font-size="11" fill="#5C6B82">THOUGHT</text>
+  <text x="504" y="142" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220">Break the question. Use a tool.</text>
+  <rect x="480" y="168" width="6" height="64" fill="#FF5C35"/>
+  <text x="504" y="190" font-family="Consolas, monospace" font-size="11" fill="#5C6B82">TOOL_CALL</text>
+  <text x="504" y="214" font-family="Consolas, monospace" font-size="16" fill="#0B1220">calculator("47 + 15")</text>
+  <rect x="480" y="240" width="6" height="64" fill="#FF5C35"/>
+  <text x="504" y="262" font-family="Consolas, monospace" font-size="11" fill="#5C6B82">TOOL_RESULT</text>
+  <text x="504" y="286" font-family="Consolas, monospace" font-size="16" fill="#0B1220">62</text>
+  <rect x="480" y="312" width="6" height="60" fill="#00C2A8"/>
+  <text x="504" y="334" font-family="Consolas, monospace" font-size="11" fill="#5C6B82">FINAL_ANSWER</text>
+  <text x="504" y="358" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220">47 + 15 = 62</text>
+  <text x="58" y="360" font-family="Consolas, monospace" font-size="14" fill="#009E89">TypeScript · Python · EN/中文 · MIT</text>
+</svg>

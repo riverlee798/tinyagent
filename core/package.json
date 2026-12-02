@@ -1,0 +1,35 @@
+{
+  "name": "@tinyagent/core",
+  "version": "0.1.0",
+  "description": "A tiny, teachable TypeScript agent runtime — no frameworks.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./patterns/react": {
+      "types": "./dist/patterns/react.d.ts",
+      "import": "./dist/patterns/react.js"
+    },
+    "./patterns/reflect": {
+      "types": "./dist/patterns/reflect.d.ts",
+      "import": "./dist/patterns/reflect.js"
+    },
+    "./patterns/multi": {
+      "types": "./dist/patterns/multi.d.ts",
+      "import": "./dist/patterns/multi.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,100 @@
+/**
+ * Browser playground runner — wraps @tinyagent/core with a richer demo LLM
+ * so visitors get multi-step traces without an API key.
+ */
+
+import {
+  TinyAgent,
+  DemoProvider,
+  OpenAICompatibleProvider,
+  createDefaultRegistry,
+  type AgentEvent,
+  type LLMProvider,
+  type AgentMessage,
+} from '@tinyagent/core'
+
+export type TraceItem = AgentEvent & { id: string; at: number }
+
+export type RunMode = 'demo' | 'live'
+
+export interface LiveConfig {
+  apiKey: string
+  baseUrl: string
+  model: string
+}
+
+/** Smarter offline demo: handles a few preset intents with full ReAct traces. */
+class PlaygroundDemoProvider implements LLMProvider {
+  private inner = new DemoProvider()
+
+  async complete(messages: AgentMessage[]): Promise<string> {
+    await new Promise((r) => setTimeout(r, 380))
+    const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content ?? ''
+    const toolMsgs = messages.filter((m) => m.role === 'tool').length
+    const lower = lastUser.toLowerCase()
+
+    if (/time|时钟|几点|utc/i.test(lower)) {
+      if (toolMsgs === 0) {
+        return [
+          `<thought>User asked for the current time. I'll call time_now.</thought>`,
+          `<tool_call>{"name":"time_now","arguments":{}}</tool_call>`,
+        ].join('\n')
+      }
+      const obs = [...messages].reverse().find((m) => m.role === 'tool')?.content ?? ''
+      return `<final_answer>The current UTC time is ${obs}. (Demo mode — connect a live model for open-ended questions.)</final_answer>`
+    }
+
+    if (/what is an agent|什么是.?agent|解释.?agent/i.test(lower)) {
+      if (toolMsgs === 0) {
+        return [
+          `<thought>I'll sketch a crisp definition using the think tool first.</thought>`,
+          `<tool_call>{"name":"think","arguments":{"note":"Agent = LLM + tools + loop until done. Not just a chatbot."}}</tool_call>`,
+        ].join('\n')
+      }
+      return `<final_answer>An **agent** is a loop: the model reasons, may call tools, observes results, and repeats until it can answer. tinyagent makes that loop ~one readable file — not a framework maze.</final_answer>`
+    }
+
+    return this.inner.complete(messages)
+  }
+}
+
+function uid() {
+  return Math.random().toString(36).slice(2, 10)
+}
+
+export async function runPlayground(opts: {
+  prompt: string
+  mode: RunMode
+  live?: LiveConfig
+  onEvent: (item: TraceItem) => void
+}): Promise<string> {
+  const llm: LLMProvider =
+    opts.mode === 'live' && opts.live?.apiKey
+      ? new OpenAICompatibleProvider({
+          apiKey: opts.live.apiKey,
+          baseUrl: opts.live.baseUrl || 'https://api.openai.com/v1',
+          model: opts.live.model || 'gpt-4o-mini',
+        })
+      : new PlaygroundDemoProvider()
+
+  const agent = new TinyAgent(llm, {
+    tools: createDefaultRegistry(),
+    config: { maxSteps: 8 },
+  })
+
+  agent.on((event) => {
+    opts.onEvent({ ...event, id: uid(), at: Date.now() })
+  })
+
+  // Small stagger so the live trace feels intentional in the browser.
+  const answer = await agent.run(opts.prompt)
+  await new Promise((r) => setTimeout(r, 120))
+  return answer
+}
+
+export const PRESETS = [
+  { label: 'Add numbers', prompt: 'What is 47 + 15?' },
+  { label: 'UTC time', prompt: 'What time is it in UTC right now?' },
+  { label: 'What is an agent?', prompt: 'What is an agent, in one paragraph?' },
+  { label: 'Multiply', prompt: 'Multiply 12 times 8 for me.' },
+] as const

@@ -1,0 +1,18 @@
+{
+  "name": "tinyagent",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tinyagent monorepo — core, web, lessons, recipes, python",
+  "type": "module",
+  "scripts": {
+    "demo": "node examples/basic.mjs",
+    "build:core": "npm run build --prefix core",
+    "dev:web": "npm run dev --prefix web",
+    "lessons": "node lessons/01-what-is-an-agent/scratch.mjs"
+  },
+  "workspaces": [
+    "core",
+    "web"
+  ],
+  "license": "MIT"
+}
