@@ -166,6 +166,10 @@
   cursor: not-allowed;
 }
 
+.share-btn--wide {
+  width: 100%;
+}
+
 .run-btn:hover:not(:disabled) {
   background: var(--ink-soft);
 }
