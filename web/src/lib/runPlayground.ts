@@ -92,9 +92,11 @@ export async function runPlayground(opts: {
   return answer
 }
 
-export const PRESETS = [
-  { label: 'Add numbers', prompt: 'What is 47 + 15?' },
-  { label: 'UTC time', prompt: 'What time is it in UTC right now?' },
-  { label: 'What is an agent?', prompt: 'What is an agent, in one paragraph?' },
-  { label: 'Multiply', prompt: 'Multiply 12 times 8 for me.' },
-] as const
+export type PresetId = 'add' | 'time' | 'agent' | 'multiply'
+
+export const PRESETS: ReadonlyArray<{ id: PresetId; prompt: string }> = [
+  { id: 'add', prompt: 'What is 47 + 15?' },
+  { id: 'time', prompt: 'What time is it in UTC right now?' },
+  { id: 'agent', prompt: 'What is an agent, in one paragraph?' },
+  { id: 'multiply', prompt: 'Multiply 12 times 8 for me.' },
+]

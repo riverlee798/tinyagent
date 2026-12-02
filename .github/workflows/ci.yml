@@ -16,7 +16,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm install --prefix core
-      - run: npm run build --prefix core
+      - run: npm test --prefix core
       - run: npm run demo
       - run: node lessons/00-quickstart/scratch.mjs
       - run: node lessons/03-react-loop/scratch.mjs

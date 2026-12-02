@@ -84,6 +84,14 @@ cd lessons/00-quickstart
 node scratch.mjs
 ```
 
+**Single file (curl/copy, zero deps, no build):**
+
+```bash
+node one-file/agent.mjs "What is 3 + 4?"
+```
+
+Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for the full ~120-line source.
+
 ---
 
 ## Features

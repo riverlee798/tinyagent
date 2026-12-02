@@ -2,11 +2,18 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Loader2, Sparkles } from 'lucide-react'
 import { TraceRail } from './TraceRail'
-import { PRESETS, runPlayground, type TraceItem, type RunMode } from '../lib/runPlayground'
+import { PRESETS, runPlayground, type TraceItem, type RunMode, type PresetId } from '../lib/runPlayground'
+import { useLocale } from '../context/LocaleContext'
 import './Playground.css'
 
+function presetLabel(id: PresetId, t: ReturnType<typeof useLocale>['t']): string {
+  return t.presets[id]
+}
+
 export function Playground() {
+  const { t } = useLocale()
   const [prompt, setPrompt] = useState(PRESETS[0].prompt)
+  const [activePreset, setActivePreset] = useState<PresetId>(PRESETS[0].id)
   const [mode, setMode] = useState<RunMode>('demo')
   const [apiKey, setApiKey] = useState('')
   const [baseUrl, setBaseUrl] = useState('https://api.openai.com/v1')
@@ -40,17 +47,14 @@ export function Playground() {
   return (
     <section className="playground" id="playground">
       <div className="playground__intro">
-        <p className="mono playground__eyebrow">Interactive playground</p>
-        <h2>Watch the ReAct loop think out loud.</h2>
-        <p>
-          Demo mode needs zero keys. Hit run and watch thoughts, tool calls, and the final
-          answer stream into the trace.
-        </p>
+        <p className="mono playground__eyebrow">{t.playground.eyebrow}</p>
+        <h2>{t.playground.title}</h2>
+        <p>{t.playground.desc}</p>
       </div>
 
       <div className="playground__grid">
         <div className="playground__controls">
-          <div className="mode-toggle" role="tablist" aria-label="Runner mode">
+          <div className="mode-toggle" role="tablist" aria-label={t.playground.modeAria}>
             <button
               type="button"
               role="tab"
@@ -58,7 +62,7 @@ export function Playground() {
               className={mode === 'demo' ? 'is-active' : ''}
               onClick={() => setMode('demo')}
             >
-              <Sparkles size={14} /> Demo
+              <Sparkles size={14} /> {t.playground.modeDemo}
             </button>
             <button
               type="button"
@@ -67,14 +71,14 @@ export function Playground() {
               className={mode === 'live' ? 'is-active' : ''}
               onClick={() => setMode('live')}
             >
-              Live API
+              {t.playground.modeLive}
             </button>
           </div>
 
           {mode === 'live' && (
             <div className="live-fields">
               <label>
-                <span className="mono">API key</span>
+                <span className="mono">{t.playground.apiKey}</span>
                 <input
                   type="password"
                   value={apiKey}
@@ -84,11 +88,11 @@ export function Playground() {
                 />
               </label>
               <label>
-                <span className="mono">Base URL</span>
+                <span className="mono">{t.playground.baseUrl}</span>
                 <input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} />
               </label>
               <label>
-                <span className="mono">Model</span>
+                <span className="mono">{t.playground.model}</span>
                 <input value={model} onChange={(e) => setModel(e.target.value)} />
               </label>
             </div>
@@ -97,18 +101,21 @@ export function Playground() {
           <div className="presets">
             {PRESETS.map((p) => (
               <button
-                key={p.label}
+                key={p.id}
                 type="button"
-                className={prompt === p.prompt ? 'is-active' : ''}
-                onClick={() => setPrompt(p.prompt)}
+                className={activePreset === p.id ? 'is-active' : ''}
+                onClick={() => {
+                  setActivePreset(p.id)
+                  setPrompt(p.prompt)
+                }}
               >
-                {p.label}
+                {presetLabel(p.id, t)}
               </button>
             ))}
           </div>
 
           <label className="prompt-label">
-            <span className="mono">prompt</span>
+            <span className="mono">{t.playground.prompt}</span>
             <textarea
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
@@ -121,7 +128,7 @@ export function Playground() {
 
           <button type="button" className="run-btn" onClick={() => void onRun()} disabled={running}>
             {running ? <Loader2 className="spin" size={18} /> : <Play size={18} />}
-            {running ? 'Running loop…' : 'Run agent'}
+            {running ? t.playground.running : t.playground.run}
           </button>
 
           {answer && (
@@ -130,7 +137,7 @@ export function Playground() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <div className="mono">final_answer</div>
+              <div className="mono">{t.playground.finalAnswer}</div>
               <p>{answer}</p>
             </motion.div>
           )}

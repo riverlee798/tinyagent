@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Brain, Wrench, CheckCircle2, AlertTriangle, Hash } from 'lucide-react'
 import type { TraceItem } from '../lib/runPlayground'
+import { useLocale } from '../context/LocaleContext'
 import './TraceRail.css'
 
 function iconFor(t: TraceItem['type']) {
@@ -19,29 +20,31 @@ function iconFor(t: TraceItem['type']) {
   }
 }
 
-function body(item: TraceItem): string {
-  switch (item.type) {
-    case 'thought':
-      return item.text
-    case 'tool_call':
-      return `${item.name}(${JSON.stringify(item.args)})`
-    case 'tool_result':
-      return `${item.name} → ${item.result.output}`
-    case 'answer':
-      return item.text
-    case 'error':
-      return item.message
-    case 'step':
-      return `step ${item.n} / ${item.max}`
-  }
-}
-
 export function TraceRail({ items }: { items: TraceItem[] }) {
+  const { t } = useLocale()
+
+  function body(item: TraceItem): string {
+    switch (item.type) {
+      case 'thought':
+        return item.text
+      case 'tool_call':
+        return `${item.name}(${JSON.stringify(item.args)})`
+      case 'tool_result':
+        return `${item.name} → ${item.result.output}`
+      case 'answer':
+        return item.text
+      case 'error':
+        return item.message
+      case 'step':
+        return t.trace.step(item.n, item.max)
+    }
+  }
+
   return (
     <div className="trace-rail" aria-live="polite">
       <div className="trace-rail__head">
-        <span className="mono">live trace</span>
-        <span className="trace-rail__count mono">{items.length} events</span>
+        <span className="mono">{t.trace.head}</span>
+        <span className="trace-rail__count mono">{t.trace.events(items.length)}</span>
       </div>
       <div className="trace-rail__list">
         <AnimatePresence initial={false}>
@@ -62,7 +65,7 @@ export function TraceRail({ items }: { items: TraceItem[] }) {
           ))}
         </AnimatePresence>
         {items.length === 0 && (
-          <div className="trace-empty mono">waiting for the loop to spin…</div>
+          <div className="trace-empty mono">{t.trace.empty}</div>
         )}
       </div>
     </div>

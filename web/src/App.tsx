@@ -1,25 +1,12 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Code2, GitBranch, Languages, Star, Zap } from 'lucide-react'
 import { Playground } from './components/Playground'
+import { useLocale } from './context/LocaleContext'
 import './App.css'
 
-const lessons = [
-  { n: '00', title: 'Quickstart', zh: '快速上手' },
-  { n: '01', title: 'What is an agent', zh: '什么是智能体' },
-  { n: '02', title: 'Tool calling', zh: '工具调用' },
-  { n: '03', title: 'ReAct loop', zh: 'ReAct 循环' },
-  { n: '04', title: 'Memory', zh: '记忆' },
-  { n: '05', title: 'Reflection', zh: '反思' },
-  { n: '06', title: 'Multi-agent', zh: '多智能体' },
-  { n: '07', title: 'Coding agent', zh: '编程智能体' },
-  { n: '08', title: 'Browser agent', zh: '浏览器智能体' },
-  { n: '09', title: 'Computer use', zh: '计算机使用' },
-  { n: '10', title: 'Evals & guardrails', zh: '评测与护栏' },
-  { n: '11', title: 'MCP-style tools', zh: 'MCP 式工具' },
-  { n: '12', title: 'Streaming', zh: '流式输出' },
-]
-
 export default function App() {
+  const { locale, toggleLocale, toggleLabel, t } = useLocale()
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -28,16 +15,25 @@ export default function App() {
           tinyagent
         </a>
         <nav className="topbar__nav">
-          <a href="#playground">Playground</a>
-          <a href="#lessons">Lessons</a>
-          <a href="#code">Code</a>
+          <a href="#playground">{t.nav.playground}</a>
+          <a href="#lessons">{t.nav.lessons}</a>
+          <a href="#code">{t.nav.code}</a>
+          <button
+            type="button"
+            className="topbar__lang"
+            onClick={toggleLocale}
+            aria-label={locale === 'en' ? 'Switch to 中文' : 'Switch to English'}
+          >
+            <Languages size={15} aria-hidden />
+            {toggleLabel}
+          </button>
           <a
             className="topbar__github"
             href="https://github.com/riverlee798/tinyagent"
             target="_blank"
             rel="noreferrer"
           >
-            <Star size={16} /> Star
+            <Star size={16} /> {t.nav.star}
           </a>
         </nav>
       </header>
@@ -58,7 +54,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
             >
-              Agents you can read in one sitting.
+              {t.hero.title}
             </motion.h1>
             <motion.p
               className="hero__sub"
@@ -66,16 +62,15 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
             >
-              A tiny TypeScript + Python runtime, thirteen from-scratch lessons, and a live
-              trace playground — no framework fog, no API key required to try.{' '}
+              {t.hero.subBefore}{' '}
               <a
                 href="https://riverlee798.github.io/tinyagent/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Hosted demo
+                {t.hero.hostedDemo}
               </a>
-              .
+              {t.hero.subAfter}
             </motion.p>
             <motion.div
               className="hero__cta"
@@ -84,7 +79,7 @@ export default function App() {
               transition={{ duration: 0.55, delay: 0.24 }}
             >
               <a className="btn btn--primary" href="#playground">
-                Try the playground <ArrowRight size={16} />
+                {t.hero.tryPlayground} <ArrowRight size={16} />
               </a>
               <a
                 className="btn btn--ghost"
@@ -92,7 +87,7 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Open hosted playground
+                {t.hero.openHosted}
               </a>
               <a
                 className="btn btn--ghost"
@@ -100,7 +95,7 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <GitBranch size={16} /> View on GitHub
+                <GitBranch size={16} /> {t.hero.viewGithub}
               </a>
             </motion.div>
           </div>
@@ -115,11 +110,11 @@ export default function App() {
             <div className="hero-trace">
               <div className="hero-trace__bar mono">
                 <span>agent.run</span>
-                <span className="pulse">● live</span>
+                <span className="pulse">● {t.hero.traceLive}</span>
               </div>
               <div className="hero-trace__row hero-trace__row--thought">
                 <span className="mono">thought</span>
-                Break the question. Use a tool. Answer.
+                {t.hero.traceThought}
               </div>
               <div className="hero-trace__row hero-trace__row--tool">
                 <span className="mono">tool_call</span>
@@ -139,16 +134,16 @@ export default function App() {
 
         <section className="strip">
           <div>
-            <Zap size={18} /> ~575 lines you can finish with coffee
+            <Zap size={18} /> {t.strip.linesPrefix} {t.strip.lines}
           </div>
           <div>
-            <Code2 size={18} /> TypeScript core · Python twin
+            <Code2 size={18} /> {t.strip.stack}
           </div>
           <div>
-            <Languages size={18} /> English + 中文 lessons
+            <Languages size={18} /> {t.strip.langs}
           </div>
           <div>
-            <BookOpen size={18} /> 13 runnable from-scratch chapters
+            <BookOpen size={18} /> {t.strip.chapters}
           </div>
         </section>
 
@@ -156,16 +151,16 @@ export default function App() {
 
         <section className="lessons" id="lessons">
           <div className="lessons__head">
-            <p className="mono section-eyebrow">Curriculum</p>
-            <h2>Thirteen lessons. Each one runs with node.</h2>
-            <p>Start with quickstart. Graduate through MCP bridges, streaming, and evals.</p>
+            <p className="mono section-eyebrow">{t.lessons.eyebrow}</p>
+            <h2>{t.lessons.title}</h2>
+            <p>{t.lessons.desc}</p>
           </div>
           <ol className="lesson-grid">
-            {lessons.map((l) => (
+            {t.lessons.items.map((l) => (
               <li key={l.n}>
                 <span className="mono">{l.n}</span>
-                <strong>{l.title}</strong>
-                <em>{l.zh}</em>
+                <strong>{locale === 'zh' ? l.zh : l.en}</strong>
+                <em>{locale === 'zh' ? l.en : l.zh}</em>
               </li>
             ))}
           </ol>
@@ -173,8 +168,8 @@ export default function App() {
 
         <section className="code-block" id="code">
           <div className="code-block__copy">
-            <p className="mono section-eyebrow">30-second start</p>
-            <h2>Install nothing fancy. Read the loop.</h2>
+            <p className="mono section-eyebrow">{t.code.eyebrow}</p>
+            <h2>{t.code.title}</h2>
             <pre className="mono install">
               <code>{`git clone https://github.com/riverlee798/tinyagent
 cd tinyagent/core && npm i && npm run build
@@ -192,7 +187,9 @@ console.log(await agent.run('What is 12 + 8?'))`}</code>
       </main>
 
       <footer className="footer">
-        <span>MIT · Built to be read · EN / 中文</span>
+        <span>
+          {t.footer.tagline} · EN / 中文
+        </span>
         <a href="https://riverlee798.github.io/tinyagent/" target="_blank" rel="noreferrer">
           riverlee798.github.io/tinyagent
         </a>
