@@ -1,0 +1,18 @@
+{
+  "name": "tinyagent",
+  "version": "0.1.0",
+  "description": "Run a tiny readable ReAct agent with zero install beyond npx — no API key.",
+  "type": "module",
+  "bin": {
+    "tinyagent": "./bin.mjs"
+  },
+  "files": ["bin.mjs", "README.md"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/riverlee798/tinyagent.git",
+    "directory": "cli"
+  },
+  "homepage": "https://github.com/riverlee798/tinyagent",
+  "keywords": ["agent", "react", "llm", "tutorial", "tinyagent"]
+}
