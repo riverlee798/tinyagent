@@ -9,7 +9,7 @@
 [![Python](https://img.shields.io/badge/twin-Python-3776ab.svg)](python/)
 [![欢迎 PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **核心约 400 行 TypeScript。** 一个 ReAct 循环。不搞框架堆砌。
+> **核心约 575 行 TypeScript**（`node scripts/count-lines.mjs`）。一个 ReAct 循环。不搞框架堆砌。
 
 多数 Agent 框架用层层抽象把**真正重要的循环**藏了起来。**tinyagent 就是这条循环**——思考 → 调用工具 → 观察结果 → 给出答案——代码可以逐行读、教、改。
 
@@ -72,7 +72,7 @@ npm run demo
 **更快（仅课程，无需构建 core）：**
 
 ```bash
-cd lessons/01-what-is-an-agent
+cd lessons/00-quickstart
 node scratch.mjs
 ```
 
@@ -82,11 +82,11 @@ node scratch.mjs
 
 | | |
 |---|---|
-| **可读核心** | `core/src` 约 400 行：`TinyAgent`、工具、记忆、patterns |
+| **可读核心** | `core/src` 约 575 行：`TinyAgent`、工具、记忆、patterns |
 | **零 Key 演示** | `DemoProvider` — 离线确定性回复，适合课堂与 CI |
 | **接入真模型** | `OpenAICompatibleProvider`（任意 Chat Completions 兼容 API） |
-| **10 节双语课** | 中英 README + `scratch.mjs` — [目录](lessons/INDEX.zh.md) |
-| **5 个食谱** | 调研、代码审查、数据分析、客服、家教 — [recipes/](recipes/) |
+| **13 节双语课** | 00 快速上手 + 01–12；中英 README + `scratch.mjs` — [目录](lessons/INDEX.zh.md) |
+| **7 个食谱** | 调研、代码审查、数据分析、客服、家教、出行、会议纪要 — [recipes/](recipes/) |
 | **Live playground** | Vite + React 轨迹可视化 — `npm run dev:web` |
 | **Python 孪生** | 标准库实现 — [python/](python/) |
 | **MIT** | 随便 fork、教学、上线 |
@@ -121,6 +121,7 @@ const answer = await agent.run("12 加 8 等于多少？");
 
 | # | 主题 | 目录 |
 |---|------|------|
+| 00 | **快速上手（5 分钟）** | [lessons/00-quickstart](lessons/00-quickstart/) |
 | 01 | 什么是 Agent | [lessons/01-what-is-an-agent](lessons/01-what-is-an-agent/) |
 | 02 | 工具调用 | [lessons/02-tool-calling](lessons/02-tool-calling/) |
 | 03 | ReAct 循环 | [lessons/03-react-loop](lessons/03-react-loop/) |
@@ -131,6 +132,8 @@ const answer = await agent.run("12 加 8 等于多少？");
 | 08 | 浏览器 Agent | [lessons/08-browser-agent](lessons/08-browser-agent/) |
 | 09 | 计算机使用 | [lessons/09-computer-use](lessons/09-computer-use/) |
 | 10 | 评测与护栏 | [lessons/10-eval-and-guardrails](lessons/10-eval-and-guardrails/) |
+| 11 | MCP 式工具 | [lessons/11-mcp-tools](lessons/11-mcp-tools/) |
+| 12 | 流式输出 | [lessons/12-streaming](lessons/12-streaming/) |
 
 某节搞懂后，对照 `core/src/` 里的正式实现 — 见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
@@ -138,7 +141,7 @@ const answer = await agent.run("12 加 8 等于多少？");
 
 ## Recipes（领域示例）
 
-同一循环上的五个领域 Agent（脚本化 LLM，无 Key）：
+同一循环上的七个领域 Agent（脚本化 LLM，无 Key）：
 
 ```bash
 npm run build:core
@@ -152,12 +155,16 @@ node recipes/research-assistant.mjs
 | 数据分析 | `node recipes/data-analyst.mjs` |
 | 客服 | `node recipes/customer-support.mjs` |
 | 家教 | `node recipes/personal-tutor.mjs` |
+| 出行规划 | `node recipes/travel-planner.mjs` |
+| 会议纪要 | `node recipes/meeting-notes.mjs` |
 
 说明：[recipes/README.md](recipes/README.md)。
 
 ---
 
 ## Live playground
+
+**在线：** [https://riverlee798.github.io/tinyagent/](https://riverlee798.github.io/tinyagent/) — 免安装。
 
 实时看 ReAct 事件流：
 
@@ -175,7 +182,7 @@ npm run dev:web
 
 | | LangChain 等重型框架 | **tinyagent** |
 |---|----------------------|---------------|
-| 找到循环要读多少行 | 成千上万 + 间接层 | **`core/src` 约 400 行** |
+| 找到循环要读多少行 | 成千上万 + 间接层 | **`core/src` 约 575 行** |
 | 离线 / 课堂演示 | 常要 Key 或自写 mock | **内置 `DemoProvider`** |
 | 协议 | 厂商消息形态各异 | **`<thought>` / `<tool_call>` / `<final_answer>`** |
 | 更适合 | 大规模生态集成 | **学习、教学、fork 出自己的 Agent** |
@@ -188,8 +195,8 @@ npm run dev:web
 
 ```text
 core/          TypeScript ReAct 循环 + Provider + patterns
-lessons/       01–10 双语课程 + scratch.mjs
-recipes/       5 个示例 Agent
+lessons/       00–12 双语课程 + scratch.mjs
+recipes/       7 个示例 Agent
 web/           React playground + 轨迹可视化
 python/        Python 标准库版
 examples/      basic.mjs — 最短路径

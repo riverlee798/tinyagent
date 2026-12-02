@@ -4,6 +4,7 @@ import { Playground } from './components/Playground'
 import './App.css'
 
 const lessons = [
+  { n: '00', title: 'Quickstart', zh: '快速上手' },
   { n: '01', title: 'What is an agent', zh: '什么是智能体' },
   { n: '02', title: 'Tool calling', zh: '工具调用' },
   { n: '03', title: 'ReAct loop', zh: 'ReAct 循环' },
@@ -14,6 +15,8 @@ const lessons = [
   { n: '08', title: 'Browser agent', zh: '浏览器智能体' },
   { n: '09', title: 'Computer use', zh: '计算机使用' },
   { n: '10', title: 'Evals & guardrails', zh: '评测与护栏' },
+  { n: '11', title: 'MCP-style tools', zh: 'MCP 式工具' },
+  { n: '12', title: 'Streaming', zh: '流式输出' },
 ]
 
 export default function App() {
@@ -63,7 +66,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
             >
-              A tiny TypeScript + Python runtime, ten from-scratch lessons, and a live
+              A tiny TypeScript + Python runtime, thirteen from-scratch lessons, and a live
               trace playground — no framework fog, no API key required to try.{' '}
               <a
                 href="https://riverlee798.github.io/tinyagent/"
@@ -145,7 +148,7 @@ export default function App() {
             <Languages size={18} /> English + 中文 lessons
           </div>
           <div>
-            <BookOpen size={18} /> 10 runnable from-scratch chapters
+            <BookOpen size={18} /> 13 runnable from-scratch chapters
           </div>
         </section>
 
@@ -154,8 +157,8 @@ export default function App() {
         <section className="lessons" id="lessons">
           <div className="lessons__head">
             <p className="mono section-eyebrow">Curriculum</p>
-            <h2>Ten lessons. Each one runs with node.</h2>
-            <p>Start from a mock loop. Graduate to coding agents, browser agents, and evals.</p>
+            <h2>Thirteen lessons. Each one runs with node.</h2>
+            <p>Start with quickstart. Graduate through MCP bridges, streaming, and evals.</p>
           </div>
           <ol className="lesson-grid">
             {lessons.map((l) => (

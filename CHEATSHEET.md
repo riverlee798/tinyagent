@@ -20,6 +20,28 @@
 
 Fallback: bare JSON with `"name"` if XML parse fails (`agent.ts`).
 
+### One trace (sequence)
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant A as TinyAgent
+  participant M as LLM provider
+  participant T as ToolRegistry
+  U->>A: run(prompt)
+  loop until final_answer or maxSteps
+    A->>M: complete(messages)
+    M-->>A: thought / tool_call / final_answer tags
+    alt tool_call
+      A->>T: execute(name, args)
+      T-->>A: observation
+      A->>A: append tool message
+    else final_answer
+      A-->>U: answer (+ AgentEvent stream)
+    end
+  end
+```
+
 ---
 
 ## Builtin tools (`createDefaultRegistry`)
@@ -89,6 +111,8 @@ Env: `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`.
 
 ```bash
 node lessons/00-quickstart/scratch.mjs   # 5-min tour, zero install
+node lessons/11-mcp-tools/scratch.mjs    # MCP list_tools / call_tool mock
+node lessons/12-streaming/scratch.mjs    # token chunks into parse loop
 npm run build:core && npm run demo       # core + DemoProvider
 npm run dev:web                          # local playground
 ```

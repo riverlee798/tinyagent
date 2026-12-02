@@ -93,7 +93,7 @@ node scratch.mjs
 | **Readable core** | `core/src` ~575 lines: `TinyAgent`, tools, memory, patterns (`node scripts/count-lines.mjs`) |
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
-| **11 bilingual lessons** | 00 quickstart + 01–10; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
+| **13 bilingual lessons** | 00 quickstart + 01–12; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
 | **7 recipes** | Research, code review, data, support, tutor, travel, meeting notes — [recipes/](recipes/) |
 | **Live playground** | Vite + React trace rail — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
@@ -140,6 +140,8 @@ Start at [lessons/INDEX.md](lessons/INDEX.md). Each lesson is runnable with `nod
 | 08 | Browser agent | [lessons/08-browser-agent](lessons/08-browser-agent/) |
 | 09 | Computer use | [lessons/09-computer-use](lessons/09-computer-use/) |
 | 10 | Eval & guardrails | [lessons/10-eval-and-guardrails](lessons/10-eval-and-guardrails/) |
+| 11 | MCP-style tools | [lessons/11-mcp-tools](lessons/11-mcp-tools/) |
+| 12 | Streaming | [lessons/12-streaming](lessons/12-streaming/) |
 
 When a lesson clicks, open the matching module in `core/src/` — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -201,7 +203,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 
 ```text
 core/          TypeScript ReAct loop + providers + patterns
-lessons/       00–10 bilingual curriculum + scratch.mjs
+lessons/       00–12 bilingual curriculum + scratch.mjs
 recipes/       7 demo agents
 scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization

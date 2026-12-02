@@ -15,6 +15,8 @@
 | 08 | [浏览器 Agent](./08-browser-agent/) | 导航 / 点击 / 抽取工具（本课用 Mock；可接 Playwright）。 |
 | 09 | [计算机操控](./09-computer-use/) | 视觉描述屏幕，动作改变状态，形成闭环。 |
 | 10 | [评测与护栏](./10-eval-and-guardrails/) | 用任务集给 Agent 打分，并加上步数与输出约束。 |
+| 11 | [MCP 工具](./11-mcp-tools/) | MCP 式 `list_tools` + `call_tool`，桥接到同一套 `<tool_call>` 协议。 |
+| 12 | [流式输出](./12-streaming/) | 模拟 token 分块；标签闭合后再解析；换 UI 不换循环。 |
 
 ## 运行方式
 

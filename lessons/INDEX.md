@@ -15,6 +15,8 @@ Hands-on curriculum: build the mental model first, then graduate to `core/`.
 | 08 | [browser-agent](./08-browser-agent/) | Navigate / click / extract as tools (mocked here; Playwright-ready). |
 | 09 | [computer-use](./09-computer-use/) | Vision describes the screen; actions change state — closed loop. |
 | 10 | [eval-and-guardrails](./10-eval-and-guardrails/) | Score agents on a task dataset; add step limits and output checks. |
+| 11 | [mcp-tools](./11-mcp-tools/) | MCP-style `list_tools` + `call_tool` bridged into the same `<tool_call>` protocol. |
+| 12 | [streaming](./12-streaming/) | Mock token chunks; parse when tags close; UI without changing the loop. |
 
 ## How to run
 
