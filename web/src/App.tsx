@@ -64,7 +64,15 @@ export default function App() {
               transition={{ duration: 0.55, delay: 0.16 }}
             >
               A tiny TypeScript + Python runtime, ten from-scratch lessons, and a live
-              trace playground — no framework fog, no API key required to try.
+              trace playground — no framework fog, no API key required to try.{' '}
+              <a
+                href="https://riverlee798.github.io/tinyagent/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Hosted demo
+              </a>
+              .
             </motion.p>
             <motion.div
               className="hero__cta"
@@ -74,6 +82,14 @@ export default function App() {
             >
               <a className="btn btn--primary" href="#playground">
                 Try the playground <ArrowRight size={16} />
+              </a>
+              <a
+                className="btn btn--ghost"
+                href="https://riverlee798.github.io/tinyagent/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open hosted playground
               </a>
               <a
                 className="btn btn--ghost"
@@ -120,7 +136,7 @@ export default function App() {
 
         <section className="strip">
           <div>
-            <Zap size={18} /> ~400 lines you can finish with coffee
+            <Zap size={18} /> ~575 lines you can finish with coffee
           </div>
           <div>
             <Code2 size={18} /> TypeScript core · Python twin
@@ -174,6 +190,9 @@ console.log(await agent.run('What is 12 + 8?'))`}</code>
 
       <footer className="footer">
         <span>MIT · Built to be read · EN / 中文</span>
+        <a href="https://riverlee798.github.io/tinyagent/" target="_blank" rel="noreferrer">
+          riverlee798.github.io/tinyagent
+        </a>
         <a href="https://github.com/riverlee798/tinyagent" target="_blank" rel="noreferrer">
           github.com/riverlee798/tinyagent
         </a>

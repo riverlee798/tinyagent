@@ -1,6 +1,6 @@
 # Agent recipes
 
-Five self-contained demos built on `@tinyagent/core`. Each recipe uses a **scripted LLM provider** (no API keys) and domain-specific tools that follow the same protocol as production agents:
+Seven self-contained demos built on `@tinyagent/core`. Each recipe uses a **scripted LLM provider** (no API keys) and domain-specific tools that follow the same protocol as production agents:
 
 ```text
 <thought>…</thought>
@@ -23,6 +23,8 @@ npm run build:core
 | Data analyst | `node recipes/data-analyst.mjs` | CSV load → aggregate → chart guidance |
 | Customer support | `node recipes/customer-support.mjs` | Order lookup → policy → reply draft |
 | Personal tutor | `node recipes/personal-tutor.mjs` | Explain → quiz → grade loop |
+| Travel planner | `node recipes/travel-planner.mjs` | Destinations → weather → itinerary |
+| Meeting notes | `node recipes/meeting-notes.mjs` | Transcript → decisions → action items |
 
 ## Going live
 

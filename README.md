@@ -13,7 +13,7 @@
 
 > ⭐ **Enjoying the loop?** [Star `riverlee798/tinyagent`](https://github.com/riverlee798/tinyagent) — it helps learners find readable agents. Cheat sheet: [CHEATSHEET.md](CHEATSHEET.md).
 
-> **~400 lines of TypeScript.** One ReAct loop. No framework cosplay.
+> **~575 lines of TypeScript** in `core/src` (run `node scripts/count-lines.mjs`). One ReAct loop. No framework cosplay.
 
 Most agent stacks ship a *forest* of abstractions and hide the loop that actually matters. **tinyagent is the loop** — thought → tool → observation → answer — in code you can grep, diff, and teach from.
 
@@ -26,6 +26,8 @@ Most agent stacks ship a *forest* of abstractions and hide the loop that actuall
 ---
 
 ## Why this exists
+
+Full manifesto: **[docs/WHY.md](docs/WHY.md)** — why readable agents beat framework soup.
 
 | What frameworks optimize for | What tinyagent optimizes for |
 |------------------------------|------------------------------|
@@ -88,11 +90,11 @@ node scratch.mjs
 
 | | |
 |---|---|
-| **Readable core** | `core/src` ~400 lines: `TinyAgent`, tools, memory, patterns |
+| **Readable core** | `core/src` ~575 lines: `TinyAgent`, tools, memory, patterns (`node scripts/count-lines.mjs`) |
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
 | **11 bilingual lessons** | 00 quickstart + 01–10; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
-| **5 recipes** | Research, code review, data analyst, support, tutor — [recipes/](recipes/) |
+| **7 recipes** | Research, code review, data, support, tutor, travel, meeting notes — [recipes/](recipes/) |
 | **Live playground** | Vite + React trace rail — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
 | **MIT** | Fork it, teach it, ship it |
@@ -159,6 +161,8 @@ node recipes/research-assistant.mjs
 | Data analyst | `node recipes/data-analyst.mjs` |
 | Customer support | `node recipes/customer-support.mjs` |
 | Personal tutor | `node recipes/personal-tutor.mjs` |
+| Travel planner | `node recipes/travel-planner.mjs` |
+| Meeting notes | `node recipes/meeting-notes.mjs` |
 
 Details: [recipes/README.md](recipes/README.md).
 
@@ -184,7 +188,7 @@ Open the local URL Vite prints. The UI uses the same `AgentEvent` stream as the 
 
 | | LangChain / heavy frameworks | **tinyagent** |
 |---|------------------------------|---------------|
-| Lines to find the loop | Thousands + indirection | **~400 in `core/src`** |
+| Lines to find the loop | Thousands + indirection | **~575 in `core/src`** |
 | Offline / classroom demo | Often needs keys or mocks you write | **`DemoProvider` built in** |
 | Protocol | Vendor-specific message shapes | **`<thought>` / `<tool_call>` / `<final_answer>`** |
 | Best for | Production integrations at scale | **Learning, teaching, forking your own agent** |
@@ -198,12 +202,23 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 ```text
 core/          TypeScript ReAct loop + providers + patterns
 lessons/       00–10 bilingual curriculum + scratch.mjs
-recipes/       5 demo agents
+recipes/       7 demo agents
+scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization
 python/        Python twin (stdlib)
 examples/      basic.mjs — shortest happy path
 docs/          architecture notes, demo GIF slot
 ```
+
+---
+
+## Built with tinyagent
+
+Projects that fork or embed this loop — **add yours via PR**:
+
+| Project | Link | Notes |
+|---------|------|-------|
+| *(your project here)* | — | One line on what you shipped |
 
 ---
 
