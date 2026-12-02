@@ -40,9 +40,13 @@ function mockComplete(messages) {
   const toolTurns = messages.filter((m) => m.role === "tool").length;
 
   if (toolTurns === 0) {
+    const thinkCall = JSON.stringify({
+      name: "think",
+      arguments: { note: `User asked: ${lastUser.slice(0, 60)}` },
+    });
     return [
       "<thought>I'll note the question, then compute.</thought>",
-      `<tool_call>{"name":"think","arguments":{"note":"User asked: ${lastUser.slice(0, 60)}"}}</tool_call>`,
+      `<tool_call>${thinkCall}</tool_call>`,
     ].join("\n");
   }
   if (toolTurns === 1) {

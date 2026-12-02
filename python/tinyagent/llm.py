@@ -59,7 +59,7 @@ class OpenAICompatibleProvider:
             with urlopen(req, timeout=120) as res:
                 body = json.loads(res.read().decode("utf-8"))
         except HTTPError as e:
-            detail = e.read().decode("utf-8", errors="replace")
+            detail = e.read().decode("utf-8", errors="replace")[:300]
             raise RuntimeError(f"LLM HTTP {e.code}: {detail}") from e
         except URLError as e:
             raise RuntimeError(f"LLM request failed: {e.reason}") from e

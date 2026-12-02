@@ -1,7 +1,5 @@
 import type { Locale } from '../lib/locale'
 
-export type Messages = typeof en
-
 const en = {
   nav: {
     playground: 'Playground',
@@ -41,6 +39,8 @@ const en = {
     run: 'Run agent',
     running: 'Running loop…',
     finalAnswer: 'final_answer',
+    liveSecurityNote:
+      'Your API key stays in this browser and is sent only to the Base URL you enter.',
   },
   presets: {
     add: 'Add numbers',
@@ -81,7 +81,9 @@ const en = {
   footer: {
     tagline: 'MIT · Built to be read',
   },
-} as const
+}
+
+export type Messages = typeof en
 
 const zh: Messages = {
   nav: {
@@ -122,6 +124,7 @@ const zh: Messages = {
     run: '运行智能体',
     running: '循环运行中…',
     finalAnswer: 'final_answer',
+    liveSecurityNote: 'API Key 仅保留在浏览器中，且只会发往您填写的 Base URL。',
   },
   presets: {
     add: '加法',

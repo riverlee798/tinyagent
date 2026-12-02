@@ -95,6 +95,9 @@ export function Playground() {
                 <span className="mono">{t.playground.model}</span>
                 <input value={model} onChange={(e) => setModel(e.target.value)} />
               </label>
+              <p className="live-security-note mono" role="note">
+                {t.playground.liveSecurityNote}
+              </p>
             </div>
           )}
 

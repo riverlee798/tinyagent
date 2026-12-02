@@ -52,8 +52,9 @@ export class OpenAICompatibleProvider implements LLMProvider {
         temperature: 0.2,
       }),
     });
-    if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${await res.text()}`);
-    const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const body = await res.text();
+    if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${body.slice(0, 300)}`);
+    const json = JSON.parse(body) as { choices?: { message?: { content?: string } }[] };
     return json.choices?.[0]?.message?.content?.trim() ?? "";
   }
 }

@@ -40,7 +40,31 @@ const time_now: Tool = {
   },
 };
 
-/** GET only, http/https, blocks obvious private hosts. */
+/** Block private, link-local, and metadata-style hosts (IPv4 + IPv6). */
+function isBlockedHttpHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (!host) return true;
+  if (host === "localhost" || host === "0.0.0.0") return true;
+  if (host.endsWith(".local") || host.endsWith(".internal")) return true;
+  if (/^127\.|^10\.|^192\.168\.|^169\.254\.|^0\./.test(host)) return true;
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) return true;
+  if (host === "::1" || host.startsWith("fe80:") || host.startsWith("fc00:") || host.startsWith("fd00:")) return true;
+  if (host.startsWith("::ffff:")) {
+    const tail = host.slice(7);
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(tail)) return isBlockedHttpHost(tail);
+    const parts = tail.match(/^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i);
+    if (parts) {
+      const hi = parseInt(parts[1], 16);
+      const lo = parseInt(parts[2], 16);
+      const dotted = `${(hi >> 8) & 255}.${hi & 255}.${(lo >> 8) & 255}.${lo & 255}`;
+      return isBlockedHttpHost(dotted);
+    }
+    return true;
+  }
+  return false;
+}
+
+/** GET only, http/https, blocks obvious private hosts (not a full SSRF firewall). */
 const http_get: Tool = {
   name: "http_get",
   description: "Fetch a public URL (GET). Returns body text, truncated to 8k chars.",
@@ -56,11 +80,13 @@ const http_get: Tool = {
       return { ok: false, output: "Invalid URL" };
     }
     if (!["http:", "https:"].includes(u.protocol)) return { ok: false, output: "Only http(s) allowed" };
-    const host = u.hostname.toLowerCase();
-    if (host === "localhost" || host.endsWith(".local") || /^127\.|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(host))
-      return { ok: false, output: "Private/local hosts blocked" };
+    if (isBlockedHttpHost(u.hostname)) return { ok: false, output: "Private/local hosts blocked" };
     try {
-      const res = await fetch(url, { method: "GET", redirect: "follow" });
+      const res = await fetch(url, {
+        method: "GET",
+        redirect: "error",
+        signal: AbortSignal.timeout(30_000),
+      });
       const text = (await res.text()).slice(0, 8192);
       return { ok: res.ok, output: `status ${res.status}\n${text}` };
     } catch (e) {

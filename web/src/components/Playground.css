@@ -82,6 +82,16 @@
   gap: 0.55rem;
 }
 
+.live-security-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  background: rgba(0, 194, 168, 0.06);
+}
+
 .live-fields label,
 .prompt-label {
   display: grid;

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .types import Tool, ToolResult
 
@@ -46,12 +46,41 @@ def _safe_eval_expression(raw: str) -> float:
     return float(value)
 
 
-def _private_host_blocked(hostname: str) -> bool:
-    host = hostname.lower()
-    if host == "localhost" or host.endswith(".local"):
+def _is_blocked_http_host(hostname: str) -> bool:
+    """Block private, link-local, and metadata-style hosts (IPv4 + IPv6)."""
+    host = hostname.lower().strip("[]")
+    if not host:
         return True
-    private = re.compile(r"^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)")
-    return bool(private.match(host))
+    if host in ("localhost", "0.0.0.0"):
+        return True
+    if host.endswith(".local") or host.endswith(".internal"):
+        return True
+    if re.match(r"^(127\.|10\.|192\.168\.|169\.254\.|0\.)", host):
+        return True
+    if re.match(r"^172\.(1[6-9]|2\d|3[01])\.", host):
+        return True
+    if host == "::1" or host.startswith(("fe80:", "fc00:", "fd00:")):
+        return True
+    if host.startswith("::ffff:"):
+        tail = host[7:]
+        if re.match(r"^\d+\.\d+\.\d+\.\d+$", tail):
+            return _is_blocked_http_host(tail)
+        parts = re.match(r"^([0-9a-f]{1,4}):([0-9a-f]{1,4})$", tail, re.I)
+        if parts:
+            hi = int(parts.group(1), 16)
+            lo = int(parts.group(2), 16)
+            dotted = f"{(hi >> 8) & 255}.{hi & 255}.{(lo >> 8) & 255}.{lo & 255}"
+            return _is_blocked_http_host(dotted)
+        return True
+    return False
+
+
+class _NoRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ARG002
+        return None
+
+
+_HTTP_GET_OPENER = build_opener(_NoRedirectHandler)
 
 
 def _run_calculator(args: dict[str, Any]) -> ToolResult:
@@ -91,11 +120,11 @@ async def _http_get_execute(args: dict[str, Any]) -> ToolResult:
         return ToolResult(ok=False, output="Invalid URL")
     if u.scheme not in ("http", "https"):
         return ToolResult(ok=False, output="Only http(s) allowed")
-    if not u.hostname or _private_host_blocked(u.hostname):
+    if not u.hostname or _is_blocked_http_host(u.hostname):
         return ToolResult(ok=False, output="Private/local hosts blocked")
     try:
         req = Request(url, method="GET", headers={"User-Agent": "tinyagent/0.1"})
-        with urlopen(req, timeout=30) as res:
+        with _HTTP_GET_OPENER.open(req, timeout=30) as res:
             body = res.read().decode("utf-8", errors="replace")[:8192]
             status = getattr(res, "status", 200)
             return ToolResult(ok=200 <= status < 400, output=f"status {status}\n{body}")

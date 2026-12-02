@@ -68,14 +68,23 @@ export async function runPlayground(opts: {
   live?: LiveConfig
   onEvent: (item: TraceItem) => void
 }): Promise<string> {
-  const llm: LLMProvider =
-    opts.mode === 'live' && opts.live?.apiKey
-      ? new OpenAICompatibleProvider({
-          apiKey: opts.live.apiKey,
-          baseUrl: opts.live.baseUrl || 'https://api.openai.com/v1',
-          model: opts.live.model || 'gpt-4o-mini',
-        })
-      : new PlaygroundDemoProvider()
+  let llm: LLMProvider
+  if (opts.mode === 'live') {
+    const key = opts.live?.apiKey?.trim()
+    if (!key) throw new Error('Live mode requires an API key.')
+    const baseUrl = (opts.live?.baseUrl || 'https://api.openai.com/v1').trim()
+    const base = new URL(baseUrl)
+    if (!['http:', 'https:'].includes(base.protocol)) {
+      throw new Error('Base URL must use http:// or https://')
+    }
+    llm = new OpenAICompatibleProvider({
+      apiKey: key,
+      baseUrl: baseUrl.replace(/\/$/, ''),
+      model: opts.live?.model || 'gpt-4o-mini',
+    })
+  } else {
+    llm = new PlaygroundDemoProvider()
+  }
 
   const agent = new TinyAgent(llm, {
     tools: createDefaultRegistry(),
