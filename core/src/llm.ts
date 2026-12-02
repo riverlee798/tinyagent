@@ -63,14 +63,21 @@ export class OpenAICompatibleProvider implements LLMProvider {
  * Deterministic "LLM" for README demos and the playground without API keys.
  * Simulates: think → calculator → final_answer for typical math questions.
  */
+function demoOp(text: string): "*" | "/" | "-" | "+" {
+  if (/multiply|times|乘|\*/i.test(text)) return "*";
+  if (/divide|除|\//i.test(text)) return "/";
+  if (/minus|subtract|减/i.test(text) || /\d\s*-\s*\d/.test(text)) return "-";
+  return "+";
+}
+
 export class DemoProvider implements LLMProvider {
   async complete(messages: AgentMessage[]): Promise<string> {
     const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
     const nums = lastUser.match(/\d+(\.\d+)?/g)?.map(Number) ?? [12, 8];
     const a = nums[0] ?? 12;
     const b = nums[1] ?? 8;
-    const op = /multiply|times|\*/i.test(lastUser) ? "*" : /divide|\//i.test(lastUser) ? "/" : "+";
-    const expr = op === "*" ? `${a} * ${b}` : op === "/" ? `${a} / ${b}` : `${a} + ${b}`;
+    const op = demoOp(lastUser);
+    const expr = op === "*" ? `${a} * ${b}` : op === "/" ? `${a} / ${b}` : op === "-" ? `${a} - ${b}` : `${a} + ${b}`;
 
     const toolMsgs = messages.filter((m) => m.role === "tool").length;
 
@@ -83,7 +90,7 @@ export class DemoProvider implements LLMProvider {
     if (toolMsgs === 1) {
       return `<tool_call>{"name":"calculator","arguments":{"expression":"${expr}"}}</tool_call>`;
     }
-    const demoResult = op === "*" ? a * b : op === "/" ? (b !== 0 ? a / b : NaN) : a + b;
+    const demoResult = op === "*" ? a * b : op === "/" ? (b !== 0 ? a / b : NaN) : op === "-" ? a - b : a + b;
     return `<final_answer>Based on the calculation (${expr} = ${demoResult}): ${demoResult}. (DemoProvider — swap in OpenAICompatibleProvider for real reasoning.)</final_answer>`;
   }
 }

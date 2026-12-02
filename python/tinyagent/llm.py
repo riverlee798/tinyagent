@@ -81,16 +81,20 @@ class DemoProvider:
                 break
         nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", last_user)] or [12.0, 8.0]
         a, b = nums[0], nums[1] if len(nums) > 1 else 8.0
-        if re.search(r"multiply|times|\*", last_user, re.I):
+        if re.search(r"multiply|times|乘|\*", last_user, re.I):
             op = "*"
-        elif re.search(r"divide|/", last_user, re.I):
+        elif re.search(r"divide|除|/", last_user, re.I):
             op = "/"
+        elif re.search(r"minus|subtract|减", last_user, re.I) or re.search(r"\d\s*-\s*\d", last_user):
+            op = "-"
         else:
             op = "+"
         if op == "*":
             expr = f"{a:g} * {b:g}"
         elif op == "/":
             expr = f"{a:g} / {b:g}"
+        elif op == "-":
+            expr = f"{a:g} - {b:g}"
         else:
             expr = f"{a:g} + {b:g}"
 
@@ -108,6 +112,8 @@ class DemoProvider:
             demo_result = a * b
         elif op == "/":
             demo_result = a / b if b != 0 else float("nan")
+        elif op == "-":
+            demo_result = a - b
         else:
             demo_result = a + b
         return (
