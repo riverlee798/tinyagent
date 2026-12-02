@@ -4,6 +4,7 @@ Hands-on curriculum: build the mental model first, then graduate to `core/`.
 
 | # | Folder | One-line summary |
 |---|--------|------------------|
+| 00 | [quickstart](./00-quickstart/) | **Start here:** 5-minute banner + mini agent — zero install. |
 | 01 | [what-is-an-agent](./01-what-is-an-agent/) | The smallest loop: prompt → model → parse → act → answer. |
 | 02 | [tool-calling](./02-tool-calling/) | Teach the same XML + JSON protocol `TinyAgent` expects. |
 | 03 | [react-loop](./03-react-loop/) | ReAct: reason in `<thought>`, act with tools, observe, repeat. |
@@ -18,7 +19,7 @@ Hands-on curriculum: build the mental model first, then graduate to `core/`.
 ## How to run
 
 ```bash
-cd lessons/01-what-is-an-agent
+cd lessons/00-quickstart
 node scratch.mjs
 ```
 

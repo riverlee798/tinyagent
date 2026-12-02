@@ -4,6 +4,7 @@
 
 | 课号 | 目录 | 一句话 |
 |------|------|--------|
+| 00 | [快速上手](./00-quickstart/) | **从这里开始：** 5 分钟横幅 + 迷你 Agent，零安装。 |
 | 01 | [什么是 Agent](./01-what-is-an-agent/) | 最小循环：提示 → 模型 → 解析 → 执行 → 回答。 |
 | 02 | [工具调用](./02-tool-calling/) | 与 `TinyAgent` 一致的 XML + JSON 协议。 |
 | 03 | [ReAct 循环](./03-react-loop/) | 在 `<thought>` 里推理，用工具行动，观察结果，重复。 |
@@ -18,7 +19,7 @@
 ## 运行方式
 
 ```bash
-cd lessons/01-what-is-an-agent
+cd lessons/00-quickstart
 node scratch.mjs
 ```
 

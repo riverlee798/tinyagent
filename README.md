@@ -4,10 +4,14 @@
 
 **Agents you can read in one sitting.**
 
+[![GitHub stars](https://img.shields.io/github/stars/riverlee798/tinyagent?style=social)](https://github.com/riverlee798/tinyagent/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/riverlee798/tinyagent?style=social)](https://github.com/riverlee798/tinyagent/forks)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/core-TypeScript-3178c6.svg)](core/)
 [![Python](https://img.shields.io/badge/twin-Python-3776ab.svg)](python/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+> ⭐ **Enjoying the loop?** [Star `riverlee798/tinyagent`](https://github.com/riverlee798/tinyagent) — it helps learners find readable agents. Cheat sheet: [CHEATSHEET.md](CHEATSHEET.md).
 
 > **~400 lines of TypeScript.** One ReAct loop. No framework cosplay.
 
@@ -17,7 +21,7 @@ Most agent stacks ship a *forest* of abstractions and hide the loop that actuall
   <img src="docs/banner.svg" alt="tinyagent live trace — thought → tool_call → tool_result → final_answer" width="920" />
 </p>
 
-<p align="center"><em>Zero API key. Open the <a href="#live-playground">web playground</a> and watch the loop.</em></p>
+<p align="center"><em>Zero API key. Try the <a href="https://riverlee798.github.io/tinyagent/">live playground</a> or <a href="#live-playground">run it locally</a>.</em></p>
 
 ---
 
@@ -71,10 +75,10 @@ npm run demo
 
 You should see thoughts, a `calculator` tool call, and a final answer in the terminal.
 
-**Even faster (lessons only, no build):**
+**Fastest (5-minute tour, lessons only, no build):**
 
 ```bash
-cd lessons/01-what-is-an-agent
+cd lessons/00-quickstart
 node scratch.mjs
 ```
 
@@ -87,7 +91,7 @@ node scratch.mjs
 | **Readable core** | `core/src` ~400 lines: `TinyAgent`, tools, memory, patterns |
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
-| **10 bilingual lessons** | EN + 中文 READMEs, `scratch.mjs` each — [index](lessons/INDEX.md) |
+| **11 bilingual lessons** | 00 quickstart + 01–10; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
 | **5 recipes** | Research, code review, data analyst, support, tutor — [recipes/](recipes/) |
 | **Live playground** | Vite + React trace rail — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
@@ -123,6 +127,7 @@ Start at [lessons/INDEX.md](lessons/INDEX.md). Each lesson is runnable with `nod
 
 | # | Topic | Folder |
 |---|--------|--------|
+| 00 | **Quickstart (5 min)** | [lessons/00-quickstart](lessons/00-quickstart/) |
 | 01 | What is an agent? | [lessons/01-what-is-an-agent](lessons/01-what-is-an-agent/) |
 | 02 | Tool calling | [lessons/02-tool-calling](lessons/02-tool-calling/) |
 | 03 | ReAct loop | [lessons/03-react-loop](lessons/03-react-loop/) |
@@ -161,7 +166,9 @@ Details: [recipes/README.md](recipes/README.md).
 
 ## Live playground
 
-Watch the ReAct trace as events stream in:
+**Hosted:** [https://riverlee798.github.io/tinyagent/](https://riverlee798.github.io/tinyagent/) — no install.
+
+Watch the ReAct trace as events stream in locally:
 
 ```bash
 npm install
@@ -190,7 +197,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 
 ```text
 core/          TypeScript ReAct loop + providers + patterns
-lessons/       01–10 bilingual curriculum + scratch.mjs
+lessons/       00–10 bilingual curriculum + scratch.mjs
 recipes/       5 demo agents
 web/           React playground + trace visualization
 python/        Python twin (stdlib)
@@ -208,10 +215,6 @@ PRs welcome — lessons, core fixes, translations, playground polish. Read [CONT
 - Keep EN + `README.zh.md` in sync when you touch lessons
 
 ---
-
-## Star this repo?
-
-If tinyagent saved you an afternoon of spelunking abstractions, **[star riverlee798/tinyagent](https://github.com/riverlee798/tinyagent)** — it helps other learners find the loop.
 
 ---
 
