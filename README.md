@@ -103,7 +103,7 @@ Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for 
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
 | **13 bilingual lessons** | 00 quickstart + 01–12; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
-| **7 recipes** | Research, code review, data, support, tutor, travel, meeting notes — [recipes/](recipes/) |
+| **9 recipes** | Research, review, data, support, tutor, travel, notes, git commit, SQL — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) |
 | **Live playground** | Vite + React trace rail — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
 | **MIT** | Fork it, teach it, ship it |
@@ -174,6 +174,8 @@ node recipes/research-assistant.mjs
 | Personal tutor | `node recipes/personal-tutor.mjs` |
 | Travel planner | `node recipes/travel-planner.mjs` |
 | Meeting notes | `node recipes/meeting-notes.mjs` |
+| Git commit message | `node recipes/git-commit-message.mjs` |
+| SQL explainer | `node recipes/sql-explainer.mjs` |
 
 Details: [recipes/README.md](recipes/README.md).
 
@@ -220,7 +222,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 ```text
 core/          TypeScript ReAct loop + providers + patterns
 lessons/       00–12 bilingual curriculum + scratch.mjs
-recipes/       7 demo agents
+recipes/       9 demo agents
 skills/        Cursor/agent SKILL.md for teaching the loop
 scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization
