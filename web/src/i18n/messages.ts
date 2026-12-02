@@ -51,6 +51,7 @@ const en = {
     time: 'UTC time',
     agent: 'What is an agent?',
     multiply: 'Multiply',
+    zhMath: '中文乘法',
   },
   trace: {
     head: 'live trace',
@@ -139,6 +140,7 @@ const zh: Messages = {
     time: 'UTC 时间',
     agent: '什么是智能体？',
     multiply: '乘法',
+    zhMath: '中文乘法',
   },
   trace: {
     head: 'live trace',
