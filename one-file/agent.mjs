@@ -30,13 +30,21 @@ function parseModelOutput(text) {
   return { thought, toolCall, finalAnswer };
 }
 
+function opOf(text) {
+  if (/multiply|times|乘|\*/i.test(text)) return "*";
+  if (/divide|除|\//i.test(text)) return "/";
+  if (/minus|subtract|减/i.test(text) || /\d\s*-\s*\d/.test(text)) return "-";
+  return "+";
+}
+
 /** Deterministic mock LLM — think → calculator → final_answer (like DemoProvider). */
 function mockComplete(messages) {
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
   const nums = lastUser.match(/\d+(\.\d+)?/g)?.map(Number) ?? [3, 4];
   const a = nums[0] ?? 3;
   const b = nums[1] ?? 4;
-  const expr = `${a} + ${b}`;
+  const op = opOf(lastUser);
+  const expr = op === "*" ? `${a} * ${b}` : op === "/" ? `${a} / ${b}` : op === "-" ? `${a} - ${b}` : `${a} + ${b}`;
   const toolTurns = messages.filter((m) => m.role === "tool").length;
 
   if (toolTurns === 0) {
@@ -52,7 +60,7 @@ function mockComplete(messages) {
   if (toolTurns === 1) {
     return `<tool_call>{"name":"calculator","arguments":{"expression":"${expr}"}}</tool_call>`;
   }
-  const n = a + b;
+  const n = op === "*" ? a * b : op === "/" ? a / b : op === "-" ? a - b : a + b;
   return `<final_answer>${expr} = ${n}</final_answer>`;
 }
 

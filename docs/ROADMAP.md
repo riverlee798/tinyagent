@@ -1,0 +1,25 @@
+# Roadmap
+
+Public wishlist for contributors. PRs welcome — pick anything unmarked or propose new items.
+
+## Near term
+
+- [ ] Publish `tinyagent` CLI to npm (`npx tinyagent`)
+- [ ] Publish `@tinyagent/core` to npm
+- [ ] Record a short playground GIF for the README banner slot
+- [ ] More recipe agents (email triage, git commit message, SQL explainer)
+- [ ] Lesson 13: evaluation harnesses with real datasets
+
+## Product
+
+- [ ] Playground: shareable permalink that embeds a recorded trace (no re-run)
+- [ ] Optional WebLLM / local model path in the browser playground
+- [ ] Python package on PyPI (`pip install tinyagent-loop` or similar)
+
+## Community
+
+- [ ] Translations beyond EN/中文
+- [ ] “Built with tinyagent” gallery entries
+- [ ] Short video walkthrough of lessons 00–03
+
+Shipped already: bilingual lessons 00–12, hosted playground, deep links, trace.md export, Cursor skill, zero-dep CLI, Python twin + tests.
