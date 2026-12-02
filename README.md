@@ -220,11 +220,13 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 core/          TypeScript ReAct loop + providers + patterns
 lessons/       00–12 bilingual curriculum + scratch.mjs
 recipes/       7 demo agents
+skills/        Cursor/agent SKILL.md for teaching the loop
 scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization
 python/        Python twin (stdlib)
 examples/      basic.mjs — shortest happy path
-docs/          architecture notes, demo GIF slot
+one-file/      Single-file copy-paste agent
+docs/          architecture, Show HN kit, npm publish notes
 ```
 
 ---
