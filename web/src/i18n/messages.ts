@@ -52,6 +52,7 @@ const en = {
     agent: 'What is an agent?',
     multiply: 'Multiply',
     zhMath: '中文乘法',
+    zhAgent: 'Explain agent (中文)',
   },
   trace: {
     head: 'live trace',
@@ -141,6 +142,7 @@ const zh: Messages = {
     agent: '什么是智能体？',
     multiply: '乘法',
     zhMath: '中文乘法',
+    zhAgent: '用一段话解释智能体',
   },
   trace: {
     head: 'live trace',

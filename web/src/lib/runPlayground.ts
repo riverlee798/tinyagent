@@ -138,7 +138,7 @@ export function formatTraceMarkdown(prompt: string, items: TraceItem[], answer: 
   return lines.join('\n')
 }
 
-export type PresetId = 'add' | 'time' | 'agent' | 'multiply' | 'zhMath'
+export type PresetId = 'add' | 'time' | 'agent' | 'multiply' | 'zhMath' | 'zhAgent'
 
 export const PRESETS: ReadonlyArray<{ id: PresetId; prompt: string }> = [
   { id: 'add', prompt: 'What is 47 + 15?' },
@@ -146,4 +146,5 @@ export const PRESETS: ReadonlyArray<{ id: PresetId; prompt: string }> = [
   { id: 'agent', prompt: 'What is an agent, in one paragraph?' },
   { id: 'multiply', prompt: 'Multiply 12 times 8 for me.' },
   { id: 'zhMath', prompt: '请计算 6 乘 7' },
+  { id: 'zhAgent', prompt: '用一段话解释什么是智能体' },
 ]

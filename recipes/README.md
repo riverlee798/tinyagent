@@ -1,6 +1,6 @@
 # Agent recipes
 
-Nine self-contained demos built on `@tinyagent/core`. Each recipe uses a **scripted LLM provider** (no API keys) and domain-specific tools that follow the same protocol as production agents:
+Ten self-contained demos built on `@tinyagent/core`. Each recipe uses a **scripted LLM provider** (no API keys) and domain-specific tools that follow the same protocol as production agents:
 
 ```text
 <thought>…</thought>
@@ -27,6 +27,7 @@ npm run build:core
 | Meeting notes | `node recipes/meeting-notes.mjs` | Transcript → decisions → action items |
 | Git commit message | `node recipes/git-commit-message.mjs` | Diff → classify → conventional commit |
 | SQL explainer | `node recipes/sql-explainer.mjs` | Parse → plan → plain-English explain |
+| Email triage | `node recipes/email-triage.mjs` | Inbox mock → classify → draft reply |
 
 ## Going live
 

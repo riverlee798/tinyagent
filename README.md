@@ -104,7 +104,7 @@ Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for 
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
 | **13 bilingual lessons** | 00 quickstart + 01–12; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
-| **9 recipes** | Research, review, data, support, tutor, travel, notes, git commit, SQL — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) |
+| **10 recipes** | Research, review, data, support, tutor, travel, notes, git commit, SQL, email triage — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) |
 | **Live playground** | Vite + React trace rail — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
 | **MIT** | Fork it, teach it, ship it |
@@ -177,6 +177,7 @@ node recipes/research-assistant.mjs
 | Meeting notes | `node recipes/meeting-notes.mjs` |
 | Git commit message | `node recipes/git-commit-message.mjs` |
 | SQL explainer | `node recipes/sql-explainer.mjs` |
+| Email triage | `node recipes/email-triage.mjs` |
 
 Details: [recipes/README.md](recipes/README.md).
 
@@ -191,6 +192,7 @@ Shareable deep links auto-run the demo loop:
 ```text
 https://riverlee798.github.io/tinyagent/?preset=add&autorun=1#playground
 https://riverlee798.github.io/tinyagent/?preset=agent&autorun=1#playground
+https://riverlee798.github.io/tinyagent/?preset=zhMath&autorun=1#playground
 ```
 
 Watch the ReAct trace as events stream in locally:
@@ -223,7 +225,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 ```text
 core/          TypeScript ReAct loop + providers + patterns
 lessons/       00–12 bilingual curriculum + scratch.mjs
-recipes/       9 demo agents
+recipes/       10 demo agents
 skills/        Cursor/agent SKILL.md for teaching the loop
 scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization

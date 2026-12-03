@@ -4,22 +4,31 @@
 
 **一个下午就能读完的智能体代码。**
 
+[![GitHub stars](https://img.shields.io/github/stars/riverlee798/tinyagent?style=social)](https://github.com/riverlee798/tinyagent/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/riverlee798/tinyagent?style=social)](https://github.com/riverlee798/tinyagent/forks)
+[![CI](https://github.com/riverlee798/tinyagent/actions/workflows/ci.yml/badge.svg)](https://github.com/riverlee798/tinyagent/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/core-TypeScript-3178c6.svg)](core/)
 [![Python](https://img.shields.io/badge/twin-Python-3776ab.svg)](python/)
 [![欢迎 PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **核心约 575 行 TypeScript**（`node scripts/count-lines.mjs`）。一个 ReAct 循环。不搞框架堆砌。
+> ⭐ **喜欢这条循环？** [给 `riverlee798/tinyagent` 点个 Star](https://github.com/riverlee798/tinyagent)，让更多人找到可读的 Agent 入门路径。速查表：[CHEATSHEET.md](CHEATSHEET.md)。
+
+> **核心约 575 行 TypeScript**（`core/src`，运行 `node scripts/count-lines.mjs`）。一个 ReAct 循环。不搞框架堆砌。
 
 多数 Agent 框架用层层抽象把**真正重要的循环**藏了起来。**tinyagent 就是这条循环**——思考 → 调用工具 → 观察结果 → 给出答案——代码可以逐行读、教、改。
 
-![Playground 轨迹演示](docs/demo.gif)
+<p align="center">
+  <img src="docs/banner.svg" alt="tinyagent 实时 trace：thought → tool_call → tool_result → final_answer" width="920" />
+</p>
 
-*演示 GIF 放在 `docs/demo.gif`（录制 [Web playground](#live-playground) 后补上）。*
+<p align="center"><em>零 API Key。试试<a href="https://riverlee798.github.io/tinyagent/">在线演练场</a>，或<a href="#live-playground">本地运行</a>。</em></p>
 
 ---
 
 ## 为什么做这个项目
+
+完整说明见 **[docs/WHY.md](docs/WHY.md)**——为什么「可读的智能体」比「框架浓汤」更适合入门。
 
 | 框架常优化的 | tinyagent 优化的 |
 |--------------|------------------|
@@ -69,12 +78,21 @@ npm run demo
 
 终端里应能看到思考、`calculator` 工具调用和最终答案。
 
-**更快（仅课程，无需构建 core）：**
+**更快（5 分钟速览，仅课程、无需构建）：**
 
 ```bash
 cd lessons/00-quickstart
 node scratch.mjs
 ```
+
+**单文件（复制即用，零依赖、无需构建）：**
+
+```bash
+node one-file/agent.mjs "What is 3 + 4?"
+node cli/bin.mjs "请计算 6 乘 7"
+```
+
+与 `core/` 相同的 ReAct 循环——完整源码见 [one-file/agent.mjs](one-file/agent.mjs)（约 120 行）。
 
 ---
 
@@ -82,14 +100,16 @@ node scratch.mjs
 
 | | |
 |---|---|
-| **可读核心** | `core/src` 约 575 行：`TinyAgent`、工具、记忆、patterns |
+| **可读核心** | `core/src` 约 575 行：`TinyAgent`、工具、记忆、patterns（`node scripts/count-lines.mjs`） |
 | **零 Key 演示** | `DemoProvider` — 离线确定性回复，适合课堂与 CI |
 | **接入真模型** | `OpenAICompatibleProvider`（任意 Chat Completions 兼容 API） |
-| **13 节双语课** | 00 快速上手 + 01–12；中英 README + `scratch.mjs` — [目录](lessons/INDEX.zh.md) |
-| **7 个食谱** | 调研、代码审查、数据分析、客服、家教、出行、会议纪要 — [recipes/](recipes/) |
-| **Live playground** | Vite + React 轨迹可视化 — `npm run dev:web` |
-| **Python 孪生** | 标准库实现 — [python/](python/) |
+| **13 节双语课** | 00 快速上手 + 01–12；中英对照 — [目录](lessons/INDEX.zh.md) · [速查表](CHEATSHEET.md) |
+| **10 个食谱** | 调研、审查、数据、客服、家教、出行、会议、Git 提交、SQL、邮件分拣 — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [路线图](docs/ROADMAP.md) |
+| **Live 演练场** | Vite + React trace 时间轴 — `npm run dev:web`，支持复制 **trace.md** |
+| **Python 孪生** | 仅标准库 — [python/](python/) |
 | **MIT** | 随便 fork、教学、上线 |
+
+**Cursor 技能：** 在 Cursor 中教授本循环，见 [skills/tinyagent/SKILL.md](skills/tinyagent/SKILL.md)。
 
 ---
 
@@ -141,7 +161,7 @@ const answer = await agent.run("12 加 8 等于多少？");
 
 ## Recipes（领域示例）
 
-同一循环上的七个领域 Agent（脚本化 LLM，无 Key）：
+同一循环上的十个领域 Agent（脚本化 LLM，无 Key）：
 
 ```bash
 npm run build:core
@@ -157,6 +177,9 @@ node recipes/research-assistant.mjs
 | 家教 | `node recipes/personal-tutor.mjs` |
 | 出行规划 | `node recipes/travel-planner.mjs` |
 | 会议纪要 | `node recipes/meeting-notes.mjs` |
+| Git 提交说明 | `node recipes/git-commit-message.mjs` |
+| SQL 解读 | `node recipes/sql-explainer.mjs` |
+| 邮件分拣 | `node recipes/email-triage.mjs` |
 
 说明：[recipes/README.md](recipes/README.md)。
 
@@ -166,7 +189,18 @@ node recipes/research-assistant.mjs
 
 **在线：** [https://riverlee798.github.io/tinyagent/](https://riverlee798.github.io/tinyagent/) — 免安装。
 
-实时看 ReAct 事件流：
+可分享的深度链接会一键自动跑演示循环：
+
+```text
+https://riverlee798.github.io/tinyagent/?preset=add&autorun=1#playground
+https://riverlee798.github.io/tinyagent/?preset=agent&autorun=1#playground
+https://riverlee798.github.io/tinyagent/?preset=zhMath&autorun=1#playground
+https://riverlee798.github.io/tinyagent/?preset=zhAgent&autorun=1#playground
+```
+
+演练场支持**复制 trace.md**，方便发博客或社交帖。
+
+本地实时看 ReAct 事件流：
 
 ```bash
 npm install
@@ -196,12 +230,25 @@ npm run dev:web
 ```text
 core/          TypeScript ReAct 循环 + Provider + patterns
 lessons/       00–12 双语课程 + scratch.mjs
-recipes/       7 个示例 Agent
-web/           React playground + 轨迹可视化
-python/        Python 标准库版
+recipes/       10 个示例 Agent
+skills/        Cursor / Agent 用 SKILL.md，教授本循环
+scripts/       count-lines.mjs — core/src 行数统计
+web/           React 演练场 + trace 可视化
+python/        Python 标准库孪生版
 examples/      basic.mjs — 最短路径
-docs/          架构说明、演示 GIF 占位
+one-file/      单文件可复制 Agent
+docs/          架构、Show HN、npm 发布说明
 ```
+
+---
+
+## 基于 tinyagent 的项目
+
+Fork 或嵌入本循环的项目 — **欢迎通过 PR 补充**：
+
+| 项目 | 链接 | 说明 |
+|------|------|------|
+| *（你的项目）* | — | 一两句话介绍你做了什么 |
 
 ---
 
@@ -210,13 +257,7 @@ docs/          架构说明、演示 GIF 占位
 欢迎 PR：课程、core 修复、翻译、playground。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 - `scratch.mjs` 建议 **80 行内**，不 import `core`，**禁止 API Key**
-- 改课程时同步维护 `README.md` 与 `README.zh.md`
-
----
-
-## 觉得有用？
-
-如果 tinyagent 帮你少花了一个下午翻抽象层，欢迎 **[Star riverlee798/tinyagent](https://github.com/riverlee798/tinyagent)**，让更多人找到这条循环。
+- 改动课程或对外文档时，同步维护 `README.md` 与 `README.zh.md`
 
 ---
 
