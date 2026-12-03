@@ -23,4 +23,4 @@ Public wishlist for contributors. PRs welcome — pick anything unmarked or prop
 - [ ] Short video walkthrough of lessons 00–03
 - [x] Starter issue ideas — [GOOD_FIRST_ISSUES.md](GOOD_FIRST_ISSUES.md)
 
-Shipped already: bilingual lessons 00–13, hosted playground, deep links, `?replay=` recorded shares, trace.md export, 12 recipes, Cursor skill, zero-dep CLI, Python twin + tests.
+Shipped already: bilingual lessons 00–13, hosted playground, deep links, `?replay=` recorded shares, trace.md export, 13 recipes, Cursor skill, zero-dep CLI, Python twin + tests, CITATION.cff, v0.1.0 release.

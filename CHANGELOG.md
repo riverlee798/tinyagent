@@ -10,8 +10,10 @@ Linked from README; no runtime importers. User deadline: Taipei midnight Dec 3.
 
 - Lesson 13 eval harness (`lessons/13-eval-harness`) + Python twin (`python/examples/eval_harness.py`)
 - Playground recorded-trace share links (`?replay=`)
-- Recipes: PR description, changelog
+- Recipes: PR description, changelog, calendar triage
 - Core tests for `maxSteps` guard and unknown tools
+- `CITATION.cff` + GitHub Release `v0.1.0`
+- Good-first-issue ideas; playground Ctrl/⌘+Enter hint
 
 ## [0.1.0] — 2026-12-03
 
