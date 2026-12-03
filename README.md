@@ -104,7 +104,7 @@ Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for 
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
 | **14 bilingual lessons** | 00 quickstart + 01–13; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
-| **11 recipes** | Research → PR description — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) · [Compare](docs/COMPARE.md) |
+| **12 recipes** | Research → changelog — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) · [Compare](docs/COMPARE.md) |
 | **Live playground** | Vite + React trace rail; share recorded traces via `?replay=` — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
 | **MIT** | Fork it, teach it, ship it |
@@ -180,6 +180,7 @@ node recipes/research-assistant.mjs
 | SQL explainer | `node recipes/sql-explainer.mjs` |
 | Email triage | `node recipes/email-triage.mjs` |
 | PR description | `node recipes/pr-description.mjs` |
+| Changelog | `node recipes/changelog.mjs` |
 
 Details: [recipes/README.md](recipes/README.md).
 
@@ -229,7 +230,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 ```text
 core/          TypeScript ReAct loop + providers + patterns
 lessons/       00–13 bilingual curriculum + scratch.mjs
-recipes/       11 demo agents
+recipes/       12 demo agents
 skills/        Cursor/agent SKILL.md for teaching the loop
 scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization
