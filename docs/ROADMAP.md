@@ -7,7 +7,7 @@ Public wishlist for contributors. PRs welcome — pick anything unmarked or prop
 - [ ] Publish `tinyagent` CLI to npm (`npx tinyagent`)
 - [ ] Publish `@tinyagent/core` to npm
 - [ ] Record a short playground GIF for the README banner slot
-- [x] More recipe agents (email triage, git commit, SQL, PR description, changelog)
+- [x] More recipe agents (email triage → calendar triage, changelog, …)
 - [x] Lesson 13: evaluation harness (`lessons/13-eval-harness`, mini dataset)
 
 ## Product
