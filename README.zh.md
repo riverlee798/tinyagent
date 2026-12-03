@@ -104,7 +104,7 @@ node cli/bin.mjs "请计算 6 乘 7"
 | **零 Key 演示** | `DemoProvider` — 离线确定性回复，适合课堂与 CI |
 | **接入真模型** | `OpenAICompatibleProvider`（任意 Chat Completions 兼容 API） |
 | **14 节双语课** | 00 快速上手 + 01–13；中英对照 — [目录](lessons/INDEX.zh.md) · [速查表](CHEATSHEET.md) |
-| **12 个食谱** | 调研 → changelog — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [路线图](docs/ROADMAP.md) · [对比](docs/COMPARE.md) |
+| **13 个食谱** | 调研 → 日历分拣 — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [路线图](docs/ROADMAP.md) · [对比](docs/COMPARE.md) |
 | **Live 演练场** | Vite + React trace；`?replay=` 录制分享 — `npm run dev:web`，支持复制 **trace.md** |
 | **Python 孪生** | 仅标准库 — [python/](python/) |
 | **MIT** | 随便 fork、教学、上线 |
@@ -183,6 +183,7 @@ node recipes/research-assistant.mjs
 | 邮件分拣 | `node recipes/email-triage.mjs` |
 | PR 描述 | `node recipes/pr-description.mjs` |
 | Changelog | `node recipes/changelog.mjs` |
+| 日历分拣 | `node recipes/calendar-triage.mjs` |
 
 说明：[recipes/README.md](recipes/README.md)。
 
@@ -233,7 +234,7 @@ npm run dev:web
 ```text
 core/          TypeScript ReAct 循环 + Provider + patterns
 lessons/       00–13 双语课程 + scratch.mjs
-recipes/       12 个示例 Agent
+recipes/       13 个示例 Agent
 skills/        Cursor / Agent 用 SKILL.md，教授本循环
 scripts/       count-lines.mjs — core/src 行数统计
 web/           React 演练场 + trace 可视化

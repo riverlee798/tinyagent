@@ -1,0 +1,25 @@
+# GitHub Citation File Format — auto-surfaced on the repo; no code imports.
+# No prior CITATION.cff in tree. Fields: cff-version, title, authors, urls, version, date-released (YYYY-MM-DD).
+# User: 今晚12点交付 / improve until Taipei midnight Dec 3.
+cff-version: 1.2.0
+title: tinyagent
+message: If you use this software, please cite it using these metadata.
+type: software
+authors:
+  - name: "riverlee798"
+repository-code: "https://github.com/riverlee798/tinyagent"
+url: "https://riverlee798.github.io/tinyagent/"
+abstract: >-
+  A readable ReAct agent runtime (~575 lines of TypeScript) with bilingual
+  lessons, a zero-key playground, and a Python twin — agents you can read in
+  one sitting.
+license: MIT
+version: 0.1.0
+date-released: "2026-12-03"
+keywords:
+  - agents
+  - react
+  - llm
+  - education
+  - typescript
+  - python

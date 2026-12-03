@@ -26,6 +26,7 @@ jobs:
       - run: node recipes/email-triage.mjs
       - run: node recipes/pr-description.mjs
       - run: node recipes/changelog.mjs
+      - run: node recipes/calendar-triage.mjs
       - run: node cli/bin.mjs "What is 3 + 4?"
 
   python:
