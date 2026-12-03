@@ -34,7 +34,7 @@ cd tinyagent && node cli/bin.mjs "请计算 6 乘 7"
 
 If you want the real core build: `npm i && npm run build:core && npm run demo` (still works with `DemoProvider`, zero API key).
 
-**Also included:** Python twin, eleven keyless recipes (git commit, SQL explainer, PR description, …), zero-dep `cli/bin.mjs`, shareable playground deep links (`?preset=zhMath&autorun=1`) plus recorded-trace permalinks (`?replay=`), and copy-as-`trace.md` for social posts.
+**Also included:** Python twin, twelve keyless recipes (git commit, SQL explainer, PR description, changelog, …), fourteen bilingual lessons (00–13), zero-dep `cli/bin.mjs`, shareable playground deep links (`?preset=zhMath&autorun=1`) plus recorded-trace permalinks (`?replay=`), and copy-as-`trace.md` for social posts.
 
 **Who it's for:** instructors, learners, and engineers who want to *grep the loop* before adopting LangChain-scale stacks.
 

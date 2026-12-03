@@ -12,7 +12,7 @@
 [![Python](https://img.shields.io/badge/twin-Python-3776ab.svg)](python/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> ⭐ **Enjoying the loop?** [Star `riverlee798/tinyagent`](https://github.com/riverlee798/tinyagent) — it helps learners find readable agents. Cheat sheet: [CHEATSHEET.md](CHEATSHEET.md).
+> ⭐ **Enjoying the loop?** [Star `riverlee798/tinyagent`](https://github.com/riverlee798/tinyagent) — it helps learners find readable agents. Cheat sheet: [CHEATSHEET.md](CHEATSHEET.md) · [Changelog](CHANGELOG.md).
 
 > **~575 lines of TypeScript** in `core/src` (run `node scripts/count-lines.mjs`). One ReAct loop. No framework cosplay.
 
