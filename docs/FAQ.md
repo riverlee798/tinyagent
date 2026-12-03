@@ -20,6 +20,10 @@ node one-file/agent.mjs "请计算 6 乘 7"
 
 Or open: https://riverlee798.github.io/tinyagent/?preset=zhMath&autorun=1#playground
 
+## How do I share a finished playground run?
+
+After **Run**, click **Copy share link**. The URL includes a `?replay=` payload so recipients see the same recorded trace without re-running. Preset/autorun links still work for fresh demos.
+
 ## Can I use DeepSeek / Ollama / OpenAI?
 
 Yes. Point `OpenAICompatibleProvider` at any OpenAI-compatible base URL.
