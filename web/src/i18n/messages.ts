@@ -9,7 +9,7 @@ const en = {
   },
   hero: {
     title: 'Agents you can read in one sitting.',
-    subBefore: 'A tiny TypeScript + Python runtime, thirteen from-scratch lessons, and a live trace playground — no framework fog, no API key required to try. ',
+    subBefore: 'A tiny TypeScript + Python runtime, fourteen from-scratch lessons, and a live trace playground — no framework fog, no API key required to try. ',
     hostedDemo: 'Hosted demo',
     subAfter: '.',
     tryPlayground: 'Try the playground',
@@ -23,7 +23,7 @@ const en = {
     lines: 'lines you can finish with coffee',
     stack: 'TypeScript core · Python twin',
     langs: 'English + 中文 lessons',
-    chapters: '13 runnable from-scratch chapters',
+    chapters: '14 runnable from-scratch chapters',
   },
   playground: {
     eyebrow: 'Interactive playground',
@@ -63,8 +63,8 @@ const en = {
   },
   lessons: {
     eyebrow: 'Curriculum',
-    title: 'Thirteen lessons. Each one runs with node.',
-    desc: 'Start with quickstart. Graduate through MCP bridges, streaming, and evals.',
+    title: 'Fourteen lessons. Each one runs with node.',
+    desc: 'Start with quickstart. Graduate through MCP bridges, streaming, and eval harnesses.',
     items: [
       { n: '00', en: 'Quickstart', zh: '快速上手' },
       { n: '01', en: 'What is an agent', zh: '什么是智能体' },
@@ -79,6 +79,7 @@ const en = {
       { n: '10', en: 'Evals & guardrails', zh: '评测与护栏' },
       { n: '11', en: 'MCP-style tools', zh: 'MCP 式工具' },
       { n: '12', en: 'Streaming', zh: '流式输出' },
+      { n: '13', en: 'Eval harness', zh: '评测脚手架' },
     ],
   },
   code: {
@@ -101,7 +102,7 @@ const zh: Messages = {
   },
   hero: {
     title: '一个下午就能读通的智能体。',
-    subBefore: '轻量 TypeScript + Python 运行时、十三个从零开始的课程，以及可实时查看的 trace 演练场——没有框架迷雾，试用无需 API Key。',
+    subBefore: '轻量 TypeScript + Python 运行时、十四个从零开始的课程，以及可实时查看的 trace 演练场——没有框架迷雾，试用无需 API Key。',
     hostedDemo: '在线演示',
     subAfter: '。',
     tryPlayground: '打开演练场',
@@ -115,7 +116,7 @@ const zh: Messages = {
     lines: '行代码，一杯咖啡就能读完',
     stack: 'TypeScript 核心 · Python 孪生版',
     langs: '英文 + 中文课程',
-    chapters: '13 个可运行的从零章节',
+    chapters: '14 个可运行的从零章节',
   },
   playground: {
     eyebrow: '交互式演练场',
@@ -154,8 +155,8 @@ const zh: Messages = {
   },
   lessons: {
     eyebrow: '课程大纲',
-    title: '十三课。每一课都能用 node 运行。',
-    desc: '从快速上手开始，一直到 MCP 桥接、流式输出与评测。',
+    title: '十四课。每一课都能用 node 运行。',
+    desc: '从快速上手开始，一直到 MCP 桥接、流式输出与评测脚手架。',
     items: [
       { n: '00', en: 'Quickstart', zh: '快速上手' },
       { n: '01', en: 'What is an agent', zh: '什么是智能体' },
@@ -170,6 +171,7 @@ const zh: Messages = {
       { n: '10', en: 'Evals & guardrails', zh: '评测与护栏' },
       { n: '11', en: 'MCP-style tools', zh: 'MCP 式工具' },
       { n: '12', en: 'Streaming', zh: '流式输出' },
+      { n: '13', en: 'Eval harness', zh: '评测脚手架' },
     ],
   },
   code: {

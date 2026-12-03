@@ -17,6 +17,7 @@
 | 10 | [评测与护栏](./10-eval-and-guardrails/) | 用任务集给 Agent 打分，并加上步数与输出约束。 |
 | 11 | [MCP 工具](./11-mcp-tools/) | MCP 式 `list_tools` + `call_tool`，桥接到同一套 `<tool_call>` 协议。 |
 | 12 | [流式输出](./12-streaming/) | 模拟 token 分块；标签闭合后再解析；换 UI 不换循环。 |
+| 13 | [评测脚手架](./13-eval-harness/) | 数据集同时打分工具与答案；回归失败非零退出。 |
 
 ## 运行方式
 

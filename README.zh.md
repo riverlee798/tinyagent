@@ -103,7 +103,7 @@ node cli/bin.mjs "请计算 6 乘 7"
 | **可读核心** | `core/src` 约 575 行：`TinyAgent`、工具、记忆、patterns（`node scripts/count-lines.mjs`） |
 | **零 Key 演示** | `DemoProvider` — 离线确定性回复，适合课堂与 CI |
 | **接入真模型** | `OpenAICompatibleProvider`（任意 Chat Completions 兼容 API） |
-| **13 节双语课** | 00 快速上手 + 01–12；中英对照 — [目录](lessons/INDEX.zh.md) · [速查表](CHEATSHEET.md) |
+| **14 节双语课** | 00 快速上手 + 01–13；中英对照 — [目录](lessons/INDEX.zh.md) · [速查表](CHEATSHEET.md) |
 | **11 个食谱** | 调研 → PR 描述 — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [路线图](docs/ROADMAP.md) · [对比](docs/COMPARE.md) |
 | **Live 演练场** | Vite + React trace；`?replay=` 录制分享 — `npm run dev:web`，支持复制 **trace.md** |
 | **Python 孪生** | 仅标准库 — [python/](python/) |
@@ -154,6 +154,7 @@ const answer = await agent.run("12 加 8 等于多少？");
 | 10 | 评测与护栏 | [lessons/10-eval-and-guardrails](lessons/10-eval-and-guardrails/) |
 | 11 | MCP 式工具 | [lessons/11-mcp-tools](lessons/11-mcp-tools/) |
 | 12 | 流式输出 | [lessons/12-streaming](lessons/12-streaming/) |
+| 13 | 评测脚手架 | [lessons/13-eval-harness](lessons/13-eval-harness/) |
 
 某节搞懂后，对照 `core/src/` 里的正式实现 — 见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
@@ -230,7 +231,7 @@ npm run dev:web
 
 ```text
 core/          TypeScript ReAct 循环 + Provider + patterns
-lessons/       00–12 双语课程 + scratch.mjs
+lessons/       00–13 双语课程 + scratch.mjs
 recipes/       11 个示例 Agent
 skills/        Cursor / Agent 用 SKILL.md，教授本循环
 scripts/       count-lines.mjs — core/src 行数统计

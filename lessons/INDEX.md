@@ -17,6 +17,7 @@ Hands-on curriculum: build the mental model first, then graduate to `core/`.
 | 10 | [eval-and-guardrails](./10-eval-and-guardrails/) | Score agents on a task dataset; add step limits and output checks. |
 | 11 | [mcp-tools](./11-mcp-tools/) | MCP-style `list_tools` + `call_tool` bridged into the same `<tool_call>` protocol. |
 | 12 | [streaming](./12-streaming/) | Mock token chunks; parse when tags close; UI without changing the loop. |
+| 13 | [eval-harness](./13-eval-harness/) | Dataset rows score tools + answers; exit non-zero on regressions. |
 
 ## How to run
 

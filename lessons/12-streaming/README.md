@@ -22,4 +22,4 @@ node scratch.mjs
 
 ## Graduation
 
-You completed **00–12**. Skim [`lessons/INDEX.md`](../INDEX.md), then run `npm run build:core` and swap in a live provider when ready.
+Continue to [Lesson 13 — Evaluation harness](../13-eval-harness/), or skim [`lessons/INDEX.md`](../INDEX.md), then run `npm run build:core` and swap in a live provider when ready.

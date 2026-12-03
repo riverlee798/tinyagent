@@ -103,7 +103,7 @@ Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for 
 | **Readable core** | `core/src` ~575 lines: `TinyAgent`, tools, memory, patterns (`node scripts/count-lines.mjs`) |
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
-| **13 bilingual lessons** | 00 quickstart + 01–12; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
+| **14 bilingual lessons** | 00 quickstart + 01–13; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
 | **11 recipes** | Research → PR description — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) · [Compare](docs/COMPARE.md) |
 | **Live playground** | Vite + React trace rail; share recorded traces via `?replay=` — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
@@ -152,6 +152,7 @@ Start at [lessons/INDEX.md](lessons/INDEX.md). Each lesson is runnable with `nod
 | 10 | Eval & guardrails | [lessons/10-eval-and-guardrails](lessons/10-eval-and-guardrails/) |
 | 11 | MCP-style tools | [lessons/11-mcp-tools](lessons/11-mcp-tools/) |
 | 12 | Streaming | [lessons/12-streaming](lessons/12-streaming/) |
+| 13 | Eval harness | [lessons/13-eval-harness](lessons/13-eval-harness/) |
 
 When a lesson clicks, open the matching module in `core/src/` — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -227,7 +228,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 
 ```text
 core/          TypeScript ReAct loop + providers + patterns
-lessons/       00–12 bilingual curriculum + scratch.mjs
+lessons/       00–13 bilingual curriculum + scratch.mjs
 recipes/       11 demo agents
 skills/        Cursor/agent SKILL.md for teaching the loop
 scripts/       count-lines.mjs — LOC report for core/src

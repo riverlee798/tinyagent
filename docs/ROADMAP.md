@@ -8,7 +8,7 @@ Public wishlist for contributors. PRs welcome — pick anything unmarked or prop
 - [ ] Publish `@tinyagent/core` to npm
 - [ ] Record a short playground GIF for the README banner slot
 - [x] More recipe agents (email triage, git commit, SQL explainer, PR description)
-- [ ] Lesson 13: evaluation harnesses with real datasets
+- [x] Lesson 13: evaluation harness (`lessons/13-eval-harness`, mini dataset)
 
 ## Product
 
@@ -22,4 +22,4 @@ Public wishlist for contributors. PRs welcome — pick anything unmarked or prop
 - [ ] “Built with tinyagent” gallery entries
 - [ ] Short video walkthrough of lessons 00–03
 
-Shipped already: bilingual lessons 00–12, hosted playground, deep links, trace.md export, Cursor skill, zero-dep CLI, Python twin + tests.
+Shipped already: bilingual lessons 00–13, hosted playground, deep links, `?replay=` recorded shares, trace.md export, 11 recipes, Cursor skill, zero-dep CLI, Python twin + tests.

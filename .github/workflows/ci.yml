@@ -21,6 +21,7 @@ jobs:
       - run: npm run demo
       - run: node lessons/00-quickstart/scratch.mjs
       - run: node lessons/03-react-loop/scratch.mjs
+      - run: node lessons/13-eval-harness/scratch.mjs
       - run: node recipes/research-assistant.mjs
       - run: node recipes/email-triage.mjs
       - run: node recipes/pr-description.mjs
