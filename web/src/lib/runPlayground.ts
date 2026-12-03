@@ -44,7 +44,7 @@ class PlaygroundDemoProvider implements LLMProvider {
       return `<final_answer>The current UTC time is ${obs}. (Demo mode — connect a live model for open-ended questions.)</final_answer>`
     }
 
-    if (/what is an agent|什么是.?agent|解释.?agent/i.test(lower)) {
+    if (/what is an agent|什么是.?agent|什么是智能体|解释.?agent|解释智能体|智能体/i.test(lower)) {
       if (toolMsgs === 0) {
         return [
           `<thought>I'll sketch a crisp definition using the think tool first.</thought>`,
