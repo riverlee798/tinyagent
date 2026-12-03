@@ -8,6 +8,7 @@ Thanks for helping learners and hackers understand agents in small, runnable ste
 - **Core fixes** in `core/` — keep the teachable surface small; document breaking changes
 - **Translations** — natural Chinese, not literal word-for-word
 - **Bug reports** — repro with `node scratch.mjs` output
+- **Starter ideas** — see [docs/GOOD_FIRST_ISSUES.md](docs/GOOD_FIRST_ISSUES.md)
 
 ## Lesson conventions
 
