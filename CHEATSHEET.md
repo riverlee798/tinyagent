@@ -113,8 +113,12 @@ Env: `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`.
 node lessons/00-quickstart/scratch.mjs   # 5-min tour, zero install
 node lessons/11-mcp-tools/scratch.mjs    # MCP list_tools / call_tool mock
 node lessons/12-streaming/scratch.mjs    # token chunks into parse loop
+node lessons/13-eval-harness/scratch.mjs # dataset: tools + answer score
+python python/examples/eval_harness.py   # Python twin of lesson 13
 npm run build:core && npm run demo       # core + DemoProvider
 npm run dev:web                          # local playground
 ```
 
-**~400 lines** in `core/src`. MIT. Agents you can read in one sitting.
+Share a finished playground run via **Copy share link** (`?replay=` embeds the recorded trace).
+
+**~575 lines** in `core/src`. MIT. Agents you can read in one sitting.

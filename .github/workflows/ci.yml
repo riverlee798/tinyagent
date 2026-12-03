@@ -35,6 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python python/examples/basic.py
+      - run: python python/examples/eval_harness.py
       - run: python -m unittest discover -s python/tests -v
 
   web:

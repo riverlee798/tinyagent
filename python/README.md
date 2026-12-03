@@ -15,6 +15,7 @@ The model replies one step at a time using:
 ```bash
 cd python
 python examples/basic.py
+python examples/eval_harness.py   # Lesson 13 twin — dataset score, exit 1 on fail
 ```
 
 Uses `DemoProvider` (no API key) and the default tool registry: `calculator`, `time_now`, `http_get`, `think`, `final_answer`.
