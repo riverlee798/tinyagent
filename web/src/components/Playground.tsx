@@ -6,6 +6,9 @@ import {
   PRESETS,
   runPlayground,
   formatTraceMarkdown,
+  encodeReplay,
+  decodeReplay,
+  replayToTrace,
   type TraceItem,
   type RunMode,
   type PresetId,
@@ -17,26 +20,51 @@ function presetLabel(id: PresetId, t: ReturnType<typeof useLocale>['t']): string
   return t.presets[id]
 }
 
-function readDeepLink(): { prompt: string; preset: PresetId | null; autorun: boolean } {
+function readDeepLink(): {
+  prompt: string
+  preset: PresetId | null
+  autorun: boolean
+  replay: ReturnType<typeof decodeReplay>
+} {
   const params = new URLSearchParams(window.location.search)
+  const replayRaw = params.get('replay')
+  const replay = replayRaw ? decodeReplay(replayRaw) : null
+  if (replay) {
+    const match = PRESETS.find((p) => p.prompt === replay.prompt)
+    return { prompt: replay.prompt, preset: match?.id ?? null, autorun: false, replay }
+  }
   const presetParam = params.get('preset') as PresetId | null
   const preset = PRESETS.find((p) => p.id === presetParam) ?? null
   const promptParam = params.get('prompt')
   const prompt = promptParam?.trim() || preset?.prompt || PRESETS[0].prompt
   const autorun = params.get('autorun') === '1' || params.get('run') === '1'
-  return { prompt, preset: preset?.id ?? null, autorun }
+  return { prompt, preset: preset?.id ?? null, autorun, replay: null }
 }
 
-function buildShareUrl(prompt: string, preset: PresetId | null): string {
+function buildShareUrl(
+  prompt: string,
+  preset: PresetId | null,
+  items: TraceItem[],
+  answer: string | null,
+): string {
   const url = new URL(window.location.href)
   url.hash = 'playground'
-  url.searchParams.set('autorun', '1')
-  if (preset && PRESETS.some((p) => p.id === preset && p.prompt === prompt)) {
-    url.searchParams.set('preset', preset)
+  url.searchParams.delete('autorun')
+  url.searchParams.delete('run')
+  if (items.length > 0 || answer) {
+    url.searchParams.set('replay', encodeReplay(prompt, items, answer))
+    url.searchParams.delete('preset')
     url.searchParams.delete('prompt')
   } else {
-    url.searchParams.set('prompt', prompt)
-    url.searchParams.delete('preset')
+    url.searchParams.delete('replay')
+    url.searchParams.set('autorun', '1')
+    if (preset && PRESETS.some((p) => p.id === preset && p.prompt === prompt)) {
+      url.searchParams.set('preset', preset)
+      url.searchParams.delete('prompt')
+    } else {
+      url.searchParams.set('prompt', prompt)
+      url.searchParams.delete('preset')
+    }
   }
   return url.toString()
 }
@@ -51,8 +79,10 @@ export function Playground() {
   const [baseUrl, setBaseUrl] = useState('https://api.openai.com/v1')
   const [model, setModel] = useState('gpt-4o-mini')
   const [running, setRunning] = useState(false)
-  const [trace, setTrace] = useState<TraceItem[]>([])
-  const [answer, setAnswer] = useState<string | null>(null)
+  const [trace, setTrace] = useState<TraceItem[]>(() =>
+    deep.replay ? replayToTrace(deep.replay) : [],
+  )
+  const [answer, setAnswer] = useState<string | null>(deep.replay?.answer ?? null)
   const [error, setError] = useState<string | null>(null)
   const [shareState, setShareState] = useState<'idle' | 'copied'>('idle')
   const [traceCopyState, setTraceCopyState] = useState<'idle' | 'copied'>('idle')
@@ -89,7 +119,7 @@ export function Playground() {
   }, [deep.autorun, onRun])
 
   async function onShare() {
-    const link = buildShareUrl(prompt.trim(), activePreset)
+    const link = buildShareUrl(prompt.trim(), activePreset, trace, answer)
     try {
       await navigator.clipboard.writeText(link)
       setShareState('copied')
@@ -116,6 +146,7 @@ export function Playground() {
         <p className="mono playground__eyebrow">{t.playground.eyebrow}</p>
         <h2>{t.playground.title}</h2>
         <p>{t.playground.desc}</p>
+        {deep.replay && <p className="mono playground__replay-hint">{t.playground.replayHint}</p>}
       </div>
 
       <div className="playground__grid">

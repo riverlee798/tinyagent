@@ -28,6 +28,12 @@
   line-height: 1.55;
 }
 
+.playground__replay-hint {
+  margin-top: 0.75rem !important;
+  color: var(--teal-deep) !important;
+  font-size: 0.85rem !important;
+}
+
 .playground__grid {
   margin-top: 2rem;
   display: grid;

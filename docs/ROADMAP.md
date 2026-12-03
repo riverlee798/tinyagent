@@ -7,12 +7,12 @@ Public wishlist for contributors. PRs welcome — pick anything unmarked or prop
 - [ ] Publish `tinyagent` CLI to npm (`npx tinyagent`)
 - [ ] Publish `@tinyagent/core` to npm
 - [ ] Record a short playground GIF for the README banner slot
-- [ ] More recipe agents (email triage, git commit message, SQL explainer)
+- [x] More recipe agents (email triage, git commit, SQL explainer, PR description)
 - [ ] Lesson 13: evaluation harnesses with real datasets
 
 ## Product
 
-- [ ] Playground: shareable permalink that embeds a recorded trace (no re-run)
+- [x] Playground: shareable permalink that embeds a recorded trace (`?replay=`, no re-run)
 - [ ] Optional WebLLM / local model path in the browser playground
 - [ ] Python package on PyPI (`pip install tinyagent-loop` or similar)
 

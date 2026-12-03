@@ -19,8 +19,8 @@ Everything else in the repo teaches or demonstrates that loop.
 |------|------|
 | `core/src/` | Production loop (~400 lines TypeScript): `agent.ts`, `tools.ts`, `memory.ts`, `llm.ts`, `types.ts`, `patterns/*` |
 | `lessons/` | Bilingual curriculum; each folder has `scratch.mjs` (no `core` import) + README pair |
-| `recipes/` | Five domain agents on top of built `core/dist` |
-| `web/` | Vite + React playground; streams `AgentEvent`s into a live trace rail |
+| `recipes/` | Eleven domain agents on top of built `core/dist` |
+| `web/` | Vite + React playground; streams `AgentEvent`s; `?replay=` recorded shares |
 | `python/tinyagent/` | Stdlib-only Python twin of the same protocol |
 | `examples/basic.mjs` | Shortest end-to-end demo (`DemoProvider`, default tools) |
 

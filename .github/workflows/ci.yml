@@ -23,6 +23,7 @@ jobs:
       - run: node lessons/03-react-loop/scratch.mjs
       - run: node recipes/research-assistant.mjs
       - run: node recipes/email-triage.mjs
+      - run: node recipes/pr-description.mjs
       - run: node cli/bin.mjs "What is 3 + 4?"
 
   python:

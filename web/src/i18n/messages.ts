@@ -45,6 +45,7 @@ const en = {
     shared: 'Link copied',
     exportTrace: 'Copy trace.md',
     exportedTrace: 'Trace copied',
+    replayHint: 'Showing a recorded trace from a shared link — re-run anytime.',
   },
   presets: {
     add: 'Add numbers',
@@ -135,6 +136,7 @@ const zh: Messages = {
     shared: '已复制',
     exportTrace: '复制 trace.md',
     exportedTrace: 'Trace 已复制',
+    replayHint: '正在显示分享链接中的录制 trace — 可随时重新运行。',
   },
   presets: {
     add: '加法',

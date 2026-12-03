@@ -101,6 +101,57 @@ export async function runPlayground(opts: {
   return answer
 }
 
+/** Compact payload for shareable recorded-trace permalinks (no re-run). */
+export type ReplayPayload = {
+  v: 1
+  prompt: string
+  answer: string | null
+  events: AgentEvent[]
+}
+
+function toBase64Url(bytes: Uint8Array): string {
+  let bin = ''
+  for (const b of bytes) bin += String.fromCharCode(b)
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+function fromBase64Url(s: string): Uint8Array {
+  const pad = s.length % 4 === 0 ? '' : '='.repeat(4 - (s.length % 4))
+  const b64 = s.replace(/-/g, '+').replace(/_/g, '/') + pad
+  const bin = atob(b64)
+  const out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+  return out
+}
+
+/** Encode a finished run into a URL-safe `replay` query value. */
+export function encodeReplay(prompt: string, items: TraceItem[], answer: string | null): string {
+  const events: AgentEvent[] = items.map(({ id: _id, at: _at, ...ev }) => ev)
+  const json = JSON.stringify({ v: 1, prompt, answer, events } satisfies ReplayPayload)
+  return toBase64Url(new TextEncoder().encode(json))
+}
+
+/** Decode a `replay` query value. Returns null if malformed. */
+export function decodeReplay(raw: string): ReplayPayload | null {
+  try {
+    const json = new TextDecoder().decode(fromBase64Url(raw))
+    const data = JSON.parse(json) as ReplayPayload
+    if (data?.v !== 1 || typeof data.prompt !== 'string' || !Array.isArray(data.events)) return null
+    return data
+  } catch {
+    return null
+  }
+}
+
+/** Hydrate TraceItems from a replay payload (stable ids for React keys). */
+export function replayToTrace(payload: ReplayPayload): TraceItem[] {
+  return payload.events.map((ev, i) => ({
+    ...ev,
+    id: `replay-${i}`,
+    at: i,
+  }))
+}
+
 /** Turn a live trace into Markdown people can paste into issues / X / Discord. */
 export function formatTraceMarkdown(prompt: string, items: TraceItem[], answer: string | null): string {
   const lines = [

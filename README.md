@@ -104,8 +104,8 @@ Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for 
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
 | **13 bilingual lessons** | 00 quickstart + 01–12; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
-| **10 recipes** | Research → email triage — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) · [Compare](docs/COMPARE.md) |
-| **Live playground** | Vite + React trace rail — `npm run dev:web` |
+| **11 recipes** | Research → PR description — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) · [Compare](docs/COMPARE.md) |
+| **Live playground** | Vite + React trace rail; share recorded traces via `?replay=` — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
 | **MIT** | Fork it, teach it, ship it |
 
@@ -178,6 +178,7 @@ node recipes/research-assistant.mjs
 | Git commit message | `node recipes/git-commit-message.mjs` |
 | SQL explainer | `node recipes/sql-explainer.mjs` |
 | Email triage | `node recipes/email-triage.mjs` |
+| PR description | `node recipes/pr-description.mjs` |
 
 Details: [recipes/README.md](recipes/README.md).
 
@@ -187,13 +188,15 @@ Details: [recipes/README.md](recipes/README.md).
 
 **Hosted:** [https://riverlee798.github.io/tinyagent/](https://riverlee798.github.io/tinyagent/) — no install.
 
-Shareable deep links auto-run the demo loop:
+Shareable deep links auto-run the demo loop — or embed a **recorded trace** (`?replay=`) so viewers see the same events without re-running:
 
 ```text
 https://riverlee798.github.io/tinyagent/?preset=add&autorun=1#playground
 https://riverlee798.github.io/tinyagent/?preset=agent&autorun=1#playground
 https://riverlee798.github.io/tinyagent/?preset=zhMath&autorun=1#playground
 ```
+
+Use **Copy share link** after a run to mint a `?replay=` permalink.
 
 Watch the ReAct trace as events stream in locally:
 
@@ -225,7 +228,7 @@ Use a framework when you need the ecosystem. Use tinyagent when you need to **se
 ```text
 core/          TypeScript ReAct loop + providers + patterns
 lessons/       00–12 bilingual curriculum + scratch.mjs
-recipes/       10 demo agents
+recipes/       11 demo agents
 skills/        Cursor/agent SKILL.md for teaching the loop
 scripts/       count-lines.mjs — LOC report for core/src
 web/           React playground + trace visualization
