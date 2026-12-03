@@ -8,6 +8,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/riverlee798/tinyagent?style=social)](https://github.com/riverlee798/tinyagent/forks)
 [![CI](https://github.com/riverlee798/tinyagent/actions/workflows/ci.yml/badge.svg)](https://github.com/riverlee798/tinyagent/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/riverlee798/tinyagent?display_name=tag)](https://github.com/riverlee798/tinyagent/releases/tag/v0.1.0)
 [![TypeScript](https://img.shields.io/badge/core-TypeScript-3178c6.svg)](core/)
 [![Python](https://img.shields.io/badge/twin-Python-3776ab.svg)](python/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
