@@ -34,6 +34,13 @@
   font-size: 0.85rem !important;
 }
 
+.playground__run-hint {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
 .playground__grid {
   margin-top: 2rem;
   display: grid;

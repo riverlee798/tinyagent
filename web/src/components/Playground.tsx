@@ -240,6 +240,7 @@ export function Playground() {
               {shareState === 'copied' ? t.playground.shared : t.playground.share}
             </button>
           </div>
+          <p className="mono playground__run-hint">{t.playground.runHint}</p>
           <button
             type="button"
             className="share-btn share-btn--wide"

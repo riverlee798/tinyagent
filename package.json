@@ -4,12 +4,31 @@
   "version": "0.1.0",
   "description": "Agents you can read in one sitting — tiny TypeScript + Python ReAct runtime",
   "type": "module",
+  "homepage": "https://riverlee798.github.io/tinyagent/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/riverlee798/tinyagent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/riverlee798/tinyagent/issues"
+  },
+  "keywords": [
+    "agent",
+    "react",
+    "llm",
+    "openai",
+    "typescript",
+    "python",
+    "education",
+    "playground"
+  ],
   "scripts": {
     "demo": "node examples/basic.mjs",
     "build:core": "npm run build --prefix core",
     "dev:web": "npm run dev --prefix web",
     "build:web": "npm run build --prefix web",
     "lessons": "node lessons/00-quickstart/scratch.mjs",
+    "eval": "node lessons/13-eval-harness/scratch.mjs",
     "count": "node scripts/count-lines.mjs"
   },
   "license": "MIT"
