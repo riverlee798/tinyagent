@@ -21,18 +21,22 @@ Hi HN — I built **tinyagent** because every agent tutorial I found buried the 
 **Try without cloning:**
 
 - Live trace UI: https://riverlee798.github.io/tinyagent/
+- Auto-run Chinese math demo: https://riverlee798.github.io/tinyagent/?preset=zhMath&autorun=1#playground
 - Repo: https://github.com/riverlee798/tinyagent
 
 **30-second local path:**
 
 ```bash
 git clone https://github.com/riverlee798/tinyagent.git
-cd tinyagent/lessons/00-quickstart && node scratch.mjs
+cd tinyagent && node cli/bin.mjs "请计算 6 乘 7"
+# or: cd lessons/00-quickstart && node scratch.mjs
 ```
 
 If you want the real core build: `npm i && npm run build:core && npm run demo` (still works with `DemoProvider`, zero API key).
 
-**Who it's for:** instructors, learners, and engineers who want to *grep the loop* before adopting LangChain-scale stacks. Python twin in `python/`, seven recipe agents in `recipes/`.
+**Also included:** Python twin, nine keyless recipes (git commit helper, SQL explainer, …), zero-dep `cli/bin.mjs`, shareable playground deep links (`?preset=zhMath&autorun=1`), and copy-as-`trace.md` for social posts.
+
+**Who it's for:** instructors, learners, and engineers who want to *grep the loop* before adopting LangChain-scale stacks.
 
 I'd love feedback on lesson ordering, whether the playground clarifies the trace, and what scratch lesson you'd add next. MIT licensed.
 
