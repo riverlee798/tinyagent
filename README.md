@@ -104,7 +104,7 @@ Same ReAct loop as `core/` — see [one-file/agent.mjs](one-file/agent.mjs) for 
 | **Zero-key demos** | `DemoProvider` — deterministic offline LLM for CI and classrooms |
 | **Real LLM when ready** | `OpenAICompatibleProvider` (any Chat Completions–compatible API) |
 | **13 bilingual lessons** | 00 quickstart + 01–12; EN + 中文 — [index](lessons/INDEX.md) · [cheat sheet](CHEATSHEET.md) |
-| **10 recipes** | Research, review, data, support, tutor, travel, notes, git commit, SQL, email triage — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) |
+| **10 recipes** | Research → email triage — [recipes/](recipes/) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md) · [Compare](docs/COMPARE.md) |
 | **Live playground** | Vite + React trace rail — `npm run dev:web` |
 | **Python twin** | Stdlib-only mirror — [python/](python/) |
 | **MIT** | Fork it, teach it, ship it |
